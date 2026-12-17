@@ -20,10 +20,9 @@ html {
 
 body {
   margin: 0;
-  color: #111;
+  color: #fff;
+  background: #000;
   font-family: Inter, "Helvetica Neue", Arial, sans-serif;
-  background-color: #fff;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'><path d='M40 220 L150 150 L260 220' fill='none' stroke='%23efefef' stroke-width='14' stroke-linejoin='miter'/><path d='M380 120 L500 40 L620 120' fill='none' stroke='%23f3f3f3' stroke-width='14' stroke-linejoin='miter'/></svg>");
 }
 
 .display {
