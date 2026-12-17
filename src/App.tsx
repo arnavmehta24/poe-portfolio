@@ -43,7 +43,7 @@ export function App() {
           <div className="relative mx-auto grid min-h-[78vh] w-[min(1100px,calc(100%-2rem))] items-center gap-8 py-16 md:grid-cols-[1fr_1fr]">
             <div>
               <p className="text-xs tracking-[0.22em] text-[#ce1241]">PRINCIPLES OF ENGINEERING</p>
-              <h1 className="mt-4 text-5xl font-semibold tracking-tight md:text-7xl">We measure</h1>
+              <h1 className="mt-4 text-5xl font-semibold tracking-tight md:text-7xl">I measure</h1>
               <p className="mt-6 max-w-md text-2xl text-zinc-400 md:text-3xl">
                 <FlipWords words={words} />
               </p>
@@ -122,7 +122,7 @@ export function App() {
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-white">Concepts</h3>
-                <p className="mt-2">The VEX V5 motor has an 18:1 cartridge. In the flat test the brain read about 60 RPM at the motor. I added one stage: 24 teeth driving 60 teeth, so the ratio is 2.5. They mesh directly, so the axle spins opposite the motor. Ideal wheel torque is about 3.7 N·m if the motor torque is 1.47 N·m and the gears are perfect. We did not measure gear loss, so 3.7 N·m is a ceiling.</p>
+                <p className="mt-2">The VEX V5 motor has an 18:1 cartridge. In the flat test the brain read about 60 RPM at the motor. I added one stage: 24 teeth driving 60 teeth, so the ratio is 2.5. They mesh directly, so the axle spins opposite the motor. Ideal wheel torque is about 3.7 N·m if the motor torque is 1.47 N·m and the gears are perfect. I did not measure gear loss, so 3.7 N·m is a ceiling.</p>
                 <img className="mt-4 w-full rounded-xl" src={asset("images/tractor-gears.png")} alt="Diagram of the 2.5 to 1 gear train." />
                 <p className="mt-2 text-xs text-zinc-500">Figure. Rear drive, 2.5:1, and a 3.2 kg frame.</p>
               </div>
