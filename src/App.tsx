@@ -35,7 +35,8 @@ export function App() {
         <AmHero />
         <AmProfileSection />
 
-        <section id="projects" className="mx-auto w-[min(1100px,calc(100%-2rem))] border-t border-white/10 py-20">
+        <section id="projects" className="w-full bg-black text-white">
+          <div className="mx-auto w-[min(1100px,calc(100%-2rem))] border-t border-white/10 py-20">
           <h2 className="text-4xl font-semibold tracking-tight">Projects</h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-400">This semester. The gearbox is the one I tell in full. Hover a card and it tilts.</p>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -80,6 +81,7 @@ export function App() {
                 <p className="mt-2 text-xs text-zinc-500">Skills: sketches, mechanisms, teamwork.</p>
               </div>
             </TiltCard>
+          </div>
           </div>
         </section>
 
