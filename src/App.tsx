@@ -68,7 +68,7 @@ export function App() {
               <Photo src="images/reverse.png" alt="Visual analysis of a broken machine: 17 by 17 by 11 inches, 5 pounds, no wheels." caption="Figure. Visual analysis." />
               <div className="px-4 pb-5">
                 <h3 className="text-xl font-semibold">Syringe machine</h3>
-                <p className="mt-2 text-sm leading-6 text-zinc-300">With Ishaan, Krishna, and Vansh, I studied a machine that does not move. About 17 by 17 by 11 inches and 5 pounds. Our best read: a motor turns an axle that pushes a syringe.</p>
+                <p className="mt-2 text-sm leading-6 text-zinc-300">With Ishaan, Krishna, and Vansh, I studied a machine that does not move. About 17 by 17 by 11 inches and 5 pounds. My best read: a motor turns an axle that pushes a syringe.</p>
                 <p className="mt-2 text-xs text-zinc-500">Skills: documentation, measurement, teamwork.</p>
               </div>
             </TiltCard>
