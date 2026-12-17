@@ -1,10 +1,10 @@
+import { AmHero } from "@/am/AmHero";
+import { AmMarqueeBand } from "@/am/AmMarqueeBand";
+import { AmProfileSection } from "@/am/AmProfileSection";
 import { GearScene } from "@/components/fx/GearScene";
-import { FlipWords } from "@/components/fx/FlipWords";
 import { TiltCard } from "@/components/fx/TiltCard";
 import { Button } from "@/components/base/buttons/button";
 import { asset } from "@/lib/assets";
-
-const words = ["gearboxes", "winches", "beaker holders", "latches", "coast tests"];
 
 function Photo({ src, alt, caption }: { src: string; alt: string; caption: string }) {
   return (
@@ -32,33 +32,10 @@ export function App() {
       </header>
 
       <main>
-        <section id="top" className="relative overflow-hidden">
-          <div
-            className="pointer-events-none absolute inset-0 opacity-70"
-            style={{
-              backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.18) 1px, transparent 1px)",
-              backgroundSize: "22px 22px",
-            }}
-          />
-          <div className="relative mx-auto grid min-h-[78vh] w-[min(1100px,calc(100%-2rem))] items-center gap-8 py-16 md:grid-cols-[1fr_1fr]">
-            <div>
-              <p className="text-xs tracking-[0.22em] text-[#ce1241]">PRINCIPLES OF ENGINEERING</p>
-              <h1 className="mt-4 text-5xl font-semibold tracking-tight md:text-7xl">I measure</h1>
-              <p className="mt-6 max-w-md text-2xl text-zinc-400 md:text-3xl">
-                <FlipWords words={words} />
-              </p>
-              <p className="mt-6 max-w-md text-sm leading-6 text-zinc-400">
-                I take one part of a machine and check it with a measurement. Last year in Introduction to Engineering Design I learned computer-aided design, a dial caliper, and how one bad dimension forces a remodel.
-              </p>
-            </div>
-            <div className="h-[360px]">
-              <GearScene />
-              <p className="text-center text-xs text-zinc-500">A 3D gear for the 2.5:1 tractor stage. It is a model, not a photo of the robot.</p>
-            </div>
-          </div>
-        </section>
+        <AmHero />
+        <AmProfileSection />
 
-        <section id="projects" className="mx-auto w-[min(1100px,calc(100%-2rem))] py-20">
+        <section id="projects" className="mx-auto w-[min(1100px,calc(100%-2rem))] border-t border-white/10 py-20">
           <h2 className="text-4xl font-semibold tracking-tight">Projects</h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-400">This semester. The gearbox is the one I tell in full. Hover a card and it tilts.</p>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -123,6 +100,10 @@ export function App() {
               <div>
                 <h3 className="text-lg font-semibold text-white">Concepts</h3>
                 <p className="mt-2">The VEX V5 motor has an 18:1 cartridge. In the flat test the brain read about 60 RPM at the motor. I added one stage: 24 teeth driving 60 teeth, so the ratio is 2.5. They mesh directly, so the axle spins opposite the motor. Ideal wheel torque is about 3.7 N·m if the motor torque is 1.47 N·m and the gears are perfect. I did not measure gear loss, so 3.7 N·m is a ceiling.</p>
+                <div className="mt-4 h-56 rounded-xl border border-white/10 bg-black/40">
+                  <GearScene />
+                </div>
+                <p className="mt-2 text-xs text-zinc-500">A 3D gear for the 2.5:1 stage. It is a model, not a photo of the robot.</p>
                 <img className="mt-4 w-full rounded-xl" src={asset("images/tractor-gears.png")} alt="Diagram of the 2.5 to 1 gear train." />
                 <p className="mt-2 text-xs text-zinc-500">Figure. Rear drive, 2.5:1, and a 3.2 kg frame.</p>
               </div>
@@ -178,10 +159,15 @@ export function App() {
             </div>
           </div>
         </section>
+        <AmMarqueeBand />
       </main>
 
       <footer className="border-t border-white/10 px-6 py-8 text-center text-xs leading-5 text-zinc-500">
-        <p>How I built this. The dark field and dotted grid follow arnavmehta.org. The crimson mark follows arnavmehta.com. Flip words, tilt cards, and the spotlight follow Aceternity UI patterns. The gear is a React Three Fiber model. An AI assistant wrote the code. The numbers come from my project decks.</p>
+        <p>
+          How I built this. The scroll hero, dot field, text glitch, staggered grid, marquee, and glass cube come from the animation code on arnavmehta.org (
+          <a className="text-zinc-400" href="https://github.com/arnavmehta24/AM">github.com/arnavmehta24/AM</a>
+          ). The crimson mark follows arnavmehta.com. Project cards still tilt like Aceternity UI. An AI assistant wired the files together. The numbers come from my project decks.
+        </p>
         <p className="mt-2">Portfolio v1 · no phone number and no street address.</p>
       </footer>
     </div>
