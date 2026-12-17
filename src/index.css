@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=Inter:wght@400;500;600&display=swap");
 @import "tailwindcss";
 @import "./styles/untitledui.css";
 
@@ -19,7 +20,17 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-bg-primary);
-  color: var(--color-text-primary);
-  font-family: var(--font-body);
+  color: #111;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'><path d='M40 220 L150 150 L260 220' fill='none' stroke='%23efefef' stroke-width='14' stroke-linejoin='miter'/><path d='M380 120 L500 40 L620 120' fill='none' stroke='%23f3f3f3' stroke-width='14' stroke-linejoin='miter'/></svg>");
+}
+
+.display {
+  font-family: Archivo, "Arial Black", sans-serif;
+  font-stretch: expanded;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  line-height: 0.9;
 }
