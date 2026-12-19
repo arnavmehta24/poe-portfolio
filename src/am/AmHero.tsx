@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
+import { NeonName } from "@/components/fx/NeonName";
 import { initHero } from "./hero-runtime";
 
 const SchoolLogoScene = lazy(() =>
@@ -22,7 +23,8 @@ export function AmHero() {
         <div className="hero-left">
           <p className="mb-3 text-xs tracking-[0.22em] text-[#ce1241]">PRINCIPLES OF ENGINEERING</p>
           <h1 className="hero-title">
-            <span className="hero-title-static hero-title-wrap">Arnav Mehta Engineering Portfolio</span>
+            <NeonName text="Arnav Mehta" />
+            <span className="hero-title-support">Engineering Portfolio</span>
           </h1>
         </div>
         <div className="hero-right">

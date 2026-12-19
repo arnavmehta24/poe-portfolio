@@ -16,7 +16,7 @@ export function ProjectScroll({ children }: { children: ReactNode }) {
       const delta = now - last;
       last = now;
       if (!paused.current) {
-        node.scrollLeft += delta * 0.045;
+        node.scrollLeft += delta * 0.16;
         const loopAt = node.scrollWidth / 2;
         if (loopAt > 0 && node.scrollLeft >= loopAt) node.scrollLeft -= loopAt;
       }

@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=Inter:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap");
 @import "tailwindcss";
 @import "./styles/untitledui.css";
 
@@ -96,34 +96,43 @@ body {
   }
 }
 
+.may-stage {
+  margin-top: 3rem;
+  overflow: visible;
+}
+
 .may-calendar {
-  width: min(220px, 70vw);
-  perspective: 900px;
+  width: min(980px, 100%);
+  margin: 0 auto;
+  perspective: 1400px;
+  scroll-margin-top: 5.5rem;
 }
 
 .may-calendar-rings {
   display: flex;
   justify-content: space-evenly;
-  height: 18px;
+  height: 36px;
 }
 
 .may-calendar-rings span {
-  width: 14px;
-  height: 18px;
-  border: 3px solid #d4d4d8;
+  width: 28px;
+  height: 36px;
+  border: 5px solid #d4d4d8;
   border-bottom: 0;
-  border-radius: 10px 10px 0 0;
+  border-radius: 14px 14px 0 0;
 }
 
-.may-calendar-page {
+.may-calendar-stack {
   position: relative;
-  height: 230px;
+  height: min(74vh, 720px);
+  min-height: 480px;
+  overflow: visible;
   transform-style: preserve-3d;
-  transform-origin: top center;
 }
 
-.may-calendar-page.is-flipping {
-  animation: calendar-flip 70ms linear;
+.may-calendar-drop {
+  height: min(28vh, 240px);
+  pointer-events: none;
 }
 
 .may-calendar-face {
@@ -133,45 +142,214 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-radius: 0.4rem 0.4rem 0.8rem 0.8rem;
+  border-radius: 0.5rem 0.5rem 1rem 1rem;
   background: #f4f1ea;
   color: #1a1814;
-  backface-visibility: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
 }
 
-.may-calendar-back {
-  transform: rotateX(180deg);
+.may-calendar-under {
+  z-index: 1;
+}
+
+.may-calendar-falling {
+  z-index: 3;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  animation: calendar-fall 1180ms cubic-bezier(0.22, 0.08, 0.28, 1) forwards;
+}
+
+.may-calendar-falling.is-alt {
+  animation-name: calendar-fall-alt;
 }
 
 .may-calendar-month {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: clamp(1.35rem, 3vw, 2.1rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #ce1241;
 }
 
 .may-calendar-day {
-  margin: 0.2rem 0 0;
-  font-size: 4.4rem;
+  margin: 0.4rem 0 0;
+  font-size: clamp(8rem, 22vw, 14rem);
   font-weight: 700;
   line-height: 1;
 }
 
 .may-calendar-year {
-  margin: 0.35rem 0 0;
-  font-size: 0.85rem;
+  margin: 0.55rem 0 0;
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
   color: #5e574c;
 }
 
-@keyframes calendar-flip {
-  from {
-    transform: rotateX(0deg);
+@keyframes calendar-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg);
+    opacity: 1;
   }
-  to {
-    transform: rotateX(-180deg);
+  14% {
+    transform: translate3d(0, 10px, 40px) rotateX(-38deg) rotateZ(-3deg);
+    opacity: 1;
   }
+  38% {
+    transform: translate3d(-18px, 34%, 20px) rotateX(-18deg) rotateZ(-11deg);
+    opacity: 1;
+  }
+  68% {
+    transform: translate3d(22px, 78%, 0) rotateX(12deg) rotateZ(9deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-10px, 132%, 0) rotateX(6deg) rotateZ(-7deg);
+    opacity: 0;
+  }
+}
+
+@keyframes calendar-fall-alt {
+  0% {
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg);
+    opacity: 1;
+  }
+  14% {
+    transform: translate3d(0, 10px, 40px) rotateX(-34deg) rotateZ(4deg);
+    opacity: 1;
+  }
+  38% {
+    transform: translate3d(20px, 36%, 16px) rotateX(-16deg) rotateZ(12deg);
+    opacity: 1;
+  }
+  68% {
+    transform: translate3d(-24px, 80%, 0) rotateX(10deg) rotateZ(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(12px, 134%, 0) rotateX(8deg) rotateZ(6deg);
+    opacity: 0;
+  }
+}
+
+.may-rail-figure {
+  margin: 2.5rem auto 0;
+  max-width: 760px;
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 520ms ease, transform 520ms ease;
+}
+
+.may-rail-figure.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.may-rail-figure img {
+  width: 100%;
+  border-radius: 1rem;
+}
+
+.may-rail-figure figcaption,
+.may-copy,
+.may-rail-model {
+  margin-top: 0.75rem;
+}
+
+.may-rail-figure figcaption {
+  font-size: 0.75rem;
+  color: #71717a;
+}
+
+.may-copy {
+  margin-top: 1.5rem;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.may-copy.is-in {
+  opacity: 1;
+}
+
+.may-copy p + p {
+  margin-top: 0.75rem;
+}
+
+.may-rail-model {
+  margin-top: 2rem;
+}
+
+.may-rail-model .focus-lens-root,
+.may-rail-fallback {
+  height: min(52vh, 420px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: #070707;
+  overflow: hidden;
+}
+
+.focus-lens-root {
+  position: relative;
+  cursor: none;
+}
+
+.focus-lens-root canvas:not(.focus-lens) {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.focus-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.focus-lens.is-on {
+  opacity: 1;
+}
+
+.focus-lens-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 0.75rem;
+  opacity: 0;
+}
+
+.focus-lens-badge.is-on {
+  opacity: 1;
+}
+
+.neon-name {
+  width: min(100%, 38rem);
+  height: clamp(8.5rem, 20vw, 12.5rem);
+}
+
+.neon-name-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-title {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+
+.hero-title-support {
+  color: #d4d4d8;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
 }
 
 .lazy-slot {
@@ -247,8 +425,15 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .goal-check,
   .goal-check svg,
-  .may-calendar-page.is-flipping {
+  .may-calendar-falling {
     animation: none;
+    transition: none;
+  }
+
+  .may-rail-figure,
+  .may-copy {
+    opacity: 1;
+    transform: none;
     transition: none;
   }
 
