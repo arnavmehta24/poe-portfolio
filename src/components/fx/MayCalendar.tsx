@@ -64,10 +64,6 @@ export function MayCalendar() {
     const node = calendarRef.current ?? rootRef.current;
     if (!node) return;
 
-    const scrollToRail = () => {
-      document.getElementById("rail")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-
     if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       typeof IntersectionObserver === "undefined"
@@ -79,7 +75,6 @@ export function MayCalendar() {
 
     let timer = 0;
     let fallTimer = 0;
-    let scrollTimer = 0;
     let started = false;
 
     const observer = new IntersectionObserver(
@@ -92,7 +87,6 @@ export function MayCalendar() {
         const step = () => {
           if (current >= pages.length - 1) {
             setLanded(true);
-            scrollTimer = window.setTimeout(scrollToRail, 1500);
             return;
           }
           const leaving = pages[current];
@@ -117,9 +111,21 @@ export function MayCalendar() {
       observer.disconnect();
       window.clearTimeout(timer);
       window.clearTimeout(fallTimer);
-      window.clearTimeout(scrollTimer);
     };
   }, [pages]);
+
+  const dropOpen = !landed || falling.length > 0;
+
+  useEffect(() => {
+    if (!landed || falling.length > 0) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const scrollTimer = window.setTimeout(() => {
+      document.getElementById("rail")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 480);
+
+    return () => window.clearTimeout(scrollTimer);
+  }, [landed, falling.length]);
 
   const page = pages[index];
 
@@ -145,8 +151,7 @@ export function MayCalendar() {
           ))}
         </div>
       </div>
-      <div className="may-calendar-drop" aria-hidden="true" />
-      {landed ? <p className="may-calendar-label">The calendar is done. The rail project is next.</p> : null}
+      <div className={`may-calendar-drop${dropOpen ? "" : " is-closed"}`} aria-hidden="true" />
     </div>
   );
 }

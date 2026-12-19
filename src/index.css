@@ -146,6 +146,11 @@ body {
 .may-calendar-drop {
   height: min(92vh, 860px);
   pointer-events: none;
+  transition: height 420ms ease;
+}
+
+.may-calendar-drop.is-closed {
+  height: 0;
 }
 
 .may-calendar-face {
@@ -791,7 +796,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .goal-check,
   .goal-check svg,
-  .may-calendar-falling {
+  .may-calendar-falling,
+  .may-calendar-drop {
     animation: none;
     transition: none;
   }
