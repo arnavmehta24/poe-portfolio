@@ -1,6 +1,9 @@
-import { useEffect } from "react";
-import { SchoolLogoScene } from "@/components/fx/SchoolLogoScene";
+import { lazy, Suspense, useEffect } from "react";
 import { initHero } from "./hero-runtime";
+
+const SchoolLogoScene = lazy(() =>
+  import("@/components/fx/SchoolLogoScene").then((module) => ({ default: module.SchoolLogoScene })),
+);
 
 export function AmHero() {
   useEffect(() => {
@@ -24,7 +27,9 @@ export function AmHero() {
         </div>
         <div className="hero-right">
           <div className="hero-logo" aria-label="Amador Valley High School logo">
-            <SchoolLogoScene />
+            <Suspense fallback={null}>
+              <SchoolLogoScene />
+            </Suspense>
           </div>
         </div>
       </div>

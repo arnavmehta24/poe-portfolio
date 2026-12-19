@@ -1,15 +1,20 @@
+import { lazy, Suspense } from "react";
 import { AmHero } from "@/am/AmHero";
-import { GearScene } from "@/components/fx/GearScene";
 import { GoalsChecklist } from "@/components/fx/GoalsChecklist";
+import { LazySection } from "@/components/fx/LazySection";
 import { MayCalendar } from "@/components/fx/MayCalendar";
 import { TiltCard } from "@/components/fx/TiltCard";
 import { Button } from "@/components/base/buttons/button";
 import { asset } from "@/lib/assets";
 
+const GearScene = lazy(() =>
+  import("@/components/fx/GearScene").then((module) => ({ default: module.GearScene })),
+);
+
 function Photo({ src, alt, caption }: { src: string; alt: string; caption: string }) {
   return (
     <figure>
-      <img src={asset(src)} alt={alt} className="w-full" />
+      <img src={asset(src)} alt={alt} className="w-full" loading="lazy" decoding="async" />
       <figcaption className="px-4 py-3 text-xs text-zinc-400">{caption}</figcaption>
     </figure>
   );
@@ -34,7 +39,7 @@ export function App() {
       <main>
         <AmHero />
 
-        <section id="projects" className="w-full bg-black text-white">
+        <LazySection id="projects" className="w-full bg-black text-white" minHeight="80vh">
           <div className="mx-auto w-[min(1100px,calc(100%-2rem))] border-t border-white/10 py-20">
           <h2 className="text-4xl font-semibold tracking-tight">Projects</h2>
           <div className="projects-row mt-10">
@@ -91,14 +96,14 @@ export function App() {
             </div>
           </div>
           </div>
-        </section>
+        </LazySection>
 
-        <section id="case" className="border-t border-white/10">
+        <LazySection id="case" className="border-t border-white/10" minHeight="90vh">
           <div className="mx-auto grid w-[min(1100px,calc(100%-2rem))] gap-10 py-20 md:grid-cols-[0.9fr_1.1fr]">
             <div className="md:sticky md:top-24 md:self-start">
               <p className="text-xs tracking-[0.2em] text-[#ce1241]">FEATURED</p>
               <h2 className="mt-3 text-4xl font-semibold tracking-tight">Rough terrain tractor</h2>
-              <img className="mt-6 w-full rounded-xl" src={asset("images/tractor-test.png")} alt="Flat-ground test of motor RPM, power, and torque." />
+              <img className="mt-6 w-full rounded-xl" src={asset("images/tractor-test.png")} alt="Flat-ground test of motor RPM, power, and torque." loading="lazy" decoding="async" />
             </div>
             <div className="space-y-8 text-sm leading-7 text-zinc-300">
               <div>
@@ -109,10 +114,12 @@ export function App() {
                 <h3 className="text-lg font-semibold text-white">Concepts</h3>
                 <p className="mt-2">The VEX V5 motor has an 18:1 cartridge. In the flat test the brain read about 60 RPM at the motor. I added one stage: 24 teeth driving 60 teeth, so the ratio is 2.5. They mesh directly, so the axle spins opposite the motor. Ideal wheel torque is about 3.7 N·m if the motor torque is 1.47 N·m and the gears are perfect. I did not measure gear loss, so 3.7 N·m is a ceiling.</p>
                 <div className="mt-4 h-56 rounded-xl border border-white/10 bg-black/40">
-                  <GearScene />
+                  <Suspense fallback={null}>
+                    <GearScene />
+                  </Suspense>
                 </div>
                 <p className="mt-2 text-xs text-zinc-500">A 3D gear for the 2.5:1 stage. It is a model, not a photo of the robot.</p>
-                <img className="mt-4 w-full rounded-xl" src={asset("images/tractor-gears.png")} alt="Diagram of the 2.5 to 1 gear train." />
+                <img className="mt-4 w-full rounded-xl" src={asset("images/tractor-gears.png")} alt="Diagram of the 2.5 to 1 gear train." loading="lazy" decoding="async" />
                 <p className="mt-2 text-xs text-zinc-500">Figure. Rear drive, 2.5:1, and a 3.2 kg frame.</p>
               </div>
               <div>
@@ -127,9 +134,9 @@ export function App() {
               </div>
             </div>
           </div>
-        </section>
+        </LazySection>
 
-        <section id="resume" className="border-t border-white/10">
+        <LazySection id="resume" className="border-t border-white/10" minHeight="70vh">
           <div className="mx-auto w-[min(1100px,calc(100%-2rem))] py-20">
             <h2 className="text-4xl font-semibold tracking-tight">Resume</h2>
             <p className="mt-3 text-sm text-zinc-400">Principles of Engineering, Project Lead The Way.</p>
@@ -152,15 +159,15 @@ export function App() {
               <Button href={asset("resume.pdf")} color="primary" size="md">Open resume.pdf</Button>
             </div>
           </div>
-        </section>
+        </LazySection>
 
-        <section id="goals" className="border-t border-white/10">
+        <LazySection id="goals" className="border-t border-white/10" minHeight="80vh">
           <div className="mx-auto w-[min(1100px,calc(100%-2rem))] py-20">
             <h2 className="text-4xl font-semibold tracking-tight">Goals</h2>
             <GoalsChecklist />
             <MayCalendar />
           </div>
-        </section>
+        </LazySection>
       </main>
     </div>
   );
