@@ -14,14 +14,10 @@ function LogoMesh({ texture }: { texture: Texture }) {
   return (
     <group ref={group}>
       <mesh>
-        <cylinderGeometry args={[1.28, 1.28, 0.1, 64]} />
-        <meshStandardMaterial color="#4c19a6" metalness={0.25} roughness={0.4} />
-      </mesh>
-      <mesh position={[0, 0, 0.06]}>
         <planeGeometry args={[2.7, 2.7]} />
         <meshBasicMaterial map={texture} transparent depthWrite={false} />
       </mesh>
-      <mesh position={[0, 0, -0.06]} rotation={[0, Math.PI, 0]}>
+      <mesh rotation={[0, Math.PI, 0]}>
         <planeGeometry args={[2.7, 2.7]} />
         <meshBasicMaterial map={texture} transparent depthWrite={false} />
       </mesh>
