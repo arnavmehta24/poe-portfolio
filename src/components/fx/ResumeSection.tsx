@@ -5,8 +5,8 @@ const SKILLS = [
   {
     title: "Gearbox design",
     body: "I built the Team F1 one-stage gearbox: 24 teeth driving 60 teeth, a 2.5:1 reduction on a VEX V5 motor with an 18:1 cartridge.",
-    src: "images/resume-gears.jpg",
-    alt: "A motor driving a small gear that meshes with a larger gear on a steel channel.",
+    src: "images/tractor-gears.png",
+    alt: "Team F1 gear-train slide: 24-tooth driver, 60-tooth driven gear, 2.5:1 reduction.",
   },
   {
     title: "Measured tests",
@@ -23,14 +23,14 @@ const SKILLS = [
   {
     title: "3D-printed design",
     body: "With Ishaan and Krishna I worked on a 3D-printed puzzle plate and swappable cams for 16, 22, and 30 cm beakers.",
-    src: "images/resume-cad.jpg",
-    alt: "Computer showing a 3D model of the beaker holder.",
+    src: "images/beaker-design.png",
+    alt: "Beaker challenge slide showing the 3D-printed plate and a foam-faced cam.",
   },
   {
     title: "PLA fabrication",
     body: "The beaker holder is classroom PLA: a six-wedge plate, peg-in-hole cams, and foam grip pads. Print cost was $4.25.",
-    src: "images/resume-print.jpg",
-    alt: "3D printer making PLA parts for the beaker holder.",
+    src: "images/beaker-design.png",
+    alt: "Hand placing a foam-faced cam on the printed six-wedge beaker plate.",
   },
   {
     title: "Neural networks and PINNs",

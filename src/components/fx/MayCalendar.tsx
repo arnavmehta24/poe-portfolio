@@ -135,10 +135,10 @@ export function MayCalendar() {
           <div className="may-calendar-face may-calendar-under">
             <PageFace page={page} />
           </div>
-          {falling.map((sheet, sheetIndex) => (
+          {falling.map((sheet) => (
             <div
               key={sheet.stamp}
-              className={`may-calendar-face may-calendar-falling${sheetIndex % 2 ? " is-alt" : ""}`}
+              className={`may-calendar-face may-calendar-falling${sheet.day % 2 ? " is-alt" : ""}`}
             >
               <PageFace page={sheet} />
             </div>

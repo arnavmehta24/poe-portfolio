@@ -96,6 +96,12 @@ body {
   }
 }
 
+#goals,
+.goals-calendar-wrap,
+.may-stage {
+  overflow: visible;
+}
+
 .may-stage {
   margin-top: 3rem;
   overflow: visible;
@@ -138,7 +144,7 @@ body {
 }
 
 .may-calendar-drop {
-  height: min(56vh, 520px);
+  height: min(92vh, 860px);
   pointer-events: none;
 }
 
@@ -210,8 +216,8 @@ body {
     opacity: 1;
   }
   100% {
-    transform: translate3d(-10px, 168%, 0) rotateX(18deg) rotateZ(-8deg);
-    opacity: 0;
+    transform: translate3d(-10px, 148%, 0) rotateX(18deg) rotateZ(-8deg);
+    opacity: 1;
   }
 }
 
@@ -233,8 +239,8 @@ body {
     opacity: 1;
   }
   100% {
-    transform: translate3d(12px, 172%, 0) rotateX(16deg) rotateZ(8deg);
-    opacity: 0;
+    transform: translate3d(12px, 152%, 0) rotateX(16deg) rotateZ(8deg);
+    opacity: 1;
   }
 }
 
@@ -677,21 +683,16 @@ body {
 
 .rail-gallery {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 0.9rem;
   margin: 1.6rem 0;
 }
 
 .rail-gallery img {
   width: 100%;
+  min-height: 220px;
   background: #111;
   object-fit: contain;
-}
-
-.rail-gallery img:first-child {
-  grid-row: span 2;
-  height: 100%;
-  object-fit: cover;
 }
 
 .rail-facts {
