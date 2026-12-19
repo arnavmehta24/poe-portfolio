@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { AmHero } from "@/am/AmHero";
 import { GoalsChecklist } from "@/components/fx/GoalsChecklist";
 import { LazySection } from "@/components/fx/LazySection";
+import { ProjectScroll } from "@/components/fx/ProjectScroll";
 import { MayCalendar } from "@/components/fx/MayCalendar";
 import { TiltCard } from "@/components/fx/TiltCard";
 import { Button } from "@/components/base/buttons/button";
@@ -42,7 +43,8 @@ export function App() {
         <LazySection id="projects" className="w-full bg-black text-white" minHeight="80vh">
           <div className="mx-auto w-[min(1100px,calc(100%-2rem))] border-t border-white/10 py-20">
           <h2 className="text-4xl font-semibold tracking-tight">Projects</h2>
-          <div className="projects-row mt-10">
+          <div className="mt-10">
+          <ProjectScroll>
             <div className="projects-card">
             <TiltCard>
               <Photo src="images/tractor-gears.png" alt="Gear train diagram: V5 motor, 24-tooth driver, 60-tooth driven gear, rear wheels." caption="Figure. As-built gear train, Team F1." />
@@ -94,6 +96,7 @@ export function App() {
               </div>
             </TiltCard>
             </div>
+          </ProjectScroll>
           </div>
           </div>
         </LazySection>

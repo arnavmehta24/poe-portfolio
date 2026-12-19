@@ -34,17 +34,24 @@ body {
   line-height: 0.9;
 }
 
-.projects-row {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 1.5rem;
+.project-scroll {
   overflow-x: auto;
-  padding-bottom: 0.75rem;
+  scrollbar-width: none;
+}
+
+.project-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.project-scroll-track {
+  display: flex;
+  width: max-content;
 }
 
 .projects-card {
-  flex: 0 0 min(320px, 80vw);
-  width: min(320px, 80vw);
+  flex: 0 0 min(1100px, calc(100vw - 2rem));
+  width: min(1100px, calc(100vw - 2rem));
+  padding-right: 1.5rem;
 }
 
 .goal-check {
