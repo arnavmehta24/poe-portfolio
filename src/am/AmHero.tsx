@@ -21,7 +21,7 @@ export function AmHero() {
       <div className="hero-sticky">
         <canvas className="hero-canvas" id="heroCanvas" aria-hidden="true" />
         <div className="hero-left">
-          <p className="mb-3 text-xs tracking-[0.22em] text-[#ce1241]">PRINCIPLES OF ENGINEERING</p>
+          <p className="hero-kicker">PRINCIPLES OF ENGINEERING</p>
           <h1 className="hero-title">
             <NeonName text="Arnav Mehta" />
             <span className="hero-title-support">Engineering Portfolio</span>

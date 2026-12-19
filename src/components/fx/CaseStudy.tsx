@@ -1,22 +1,7 @@
 import { useEffect, useRef } from "react";
 import { asset } from "@/lib/assets";
 
-function Illustration({
-  src,
-  alt,
-  caption,
-}: {
-  src: string;
-  alt: string;
-  caption: string;
-}) {
-  return (
-    <figure className="case-figure">
-      <img src={asset(src)} alt={alt} className="w-full rounded-xl" loading="lazy" decoding="async" />
-      <figcaption className="mt-2 text-xs leading-5 text-zinc-500">{caption}</figcaption>
-    </figure>
-  );
-}
+const PANELS = 6;
 
 export function CaseStudy() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -35,8 +20,8 @@ export function CaseStudy() {
         section.style.height = "";
         return;
       }
-      const viewH = window.innerHeight - 72;
-      section.style.height = `${Math.max(track.scrollHeight + viewH * 0.35, window.innerHeight * 2.4)}px`;
+      const travel = Math.max(track.scrollWidth - window.innerWidth, window.innerWidth);
+      section.style.height = `${window.innerHeight + travel}px`;
     };
 
     const apply = () => {
@@ -45,21 +30,11 @@ export function CaseStudy() {
         track.style.transform = "";
         return;
       }
-
-      const viewH = window.innerHeight - 72;
       const rect = section.getBoundingClientRect();
       const travel = Math.max(section.offsetHeight - window.innerHeight, 1);
       const progress = Math.min(Math.max(-rect.top / travel, 0), 1);
-      const maxX = Math.max(track.scrollWidth - window.innerWidth + window.innerWidth * 0.08, window.innerWidth * 0.22);
-      const maxY = Math.max(track.scrollHeight - viewH, 0);
-      track.style.transform = `translate3d(${-progress * maxX}px, ${-progress * maxY}px, 0)`;
-
-      section.querySelectorAll<HTMLElement>(".case-figure").forEach((figure) => {
-        const box = figure.getBoundingClientRect();
-        if (box.top < window.innerHeight * 0.88 && box.bottom > 80) {
-          figure.classList.add("is-in");
-        }
-      });
+      const maxX = Math.max(track.scrollWidth - window.innerWidth, 0);
+      track.style.transform = `translate3d(${-progress * maxX}px, 0, 0)`;
     };
 
     const onScroll = () => {
@@ -81,17 +56,6 @@ export function CaseStudy() {
       image.addEventListener("load", onResize);
     });
 
-    const figures = section.querySelectorAll<HTMLElement>(".case-figure");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) entry.target.classList.add("is-in");
-        }
-      },
-      { threshold: 0.28, rootMargin: "0px 0px -8% 0px" },
-    );
-    figures.forEach((figure) => observer.observe(figure));
-
     return () => {
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
@@ -100,83 +64,142 @@ export function CaseStudy() {
       track.querySelectorAll("img").forEach((image) => {
         image.removeEventListener("load", onResize);
       });
-      observer.disconnect();
     };
   }, []);
 
   return (
-    <div ref={sectionRef} className="case-diagonal">
-      <div className="case-diagonal-sticky">
-        <div ref={trackRef} className="case-diagonal-track">
-          <article className="case-panel case-panel-0">
-            <p className="text-xs tracking-[0.2em] text-[#ce1241]">FEATURED</p>
-            <h2 className="mt-3 text-4xl font-semibold tracking-tight">Rough terrain tractor</h2>
+    <div ref={sectionRef} className="case-scroll" data-panels={PANELS}>
+      <div className="case-scroll-sticky">
+        <div ref={trackRef} className="case-scroll-track">
+          <article className="case-slide">
+            <div className="case-slide-copy">
+              <p className="case-kicker">Featured case study</p>
+              <h2>Rough terrain tractor</h2>
+              <p>
+                Team F1 built a one-motor, rear-wheel-drive tractor for speed bumps, a rock garden, and a log.
+                I owned the gearbox.
+              </p>
+            </div>
             <img
-              className="mt-6 w-full rounded-xl"
+              src={asset("images/tractor-cover.png")}
+              alt="Team F1 rough terrain tractor on a classroom table, from the project slide deck."
+              loading="lazy"
+              decoding="async"
+            />
+          </article>
+
+          <article className="case-slide">
+            <div className="case-slide-copy">
+              <p className="case-kicker">Challenge and my role</p>
+              <h3>Cross three zones, fast and straight</h3>
+              <p>
+                The score is time times average deviation from the centerline. A run ends at the finish, after
+                5 s with no progress, on a tip-over, or when leaving the lane. Ishaan owned the chassis and
+                wheels. Krishna owned the brain, battery, bumper, and ultrasonic sensor. I built the one-stage
+                gearbox.
+              </p>
+            </div>
+            <img
+              src={asset("images/tractor-challenge.png")}
+              alt="Slide listing the three rough-terrain zones and the scoring rule."
+              loading="lazy"
+              decoding="async"
+            />
+          </article>
+
+          <article className="case-slide case-slide-split">
+            <div className="case-slide-copy">
+              <p className="case-kicker">Gearbox</p>
+              <h3>24 teeth driving 60 teeth</h3>
+              <p>
+                The V5 motor uses an 18:1 cartridge. I added one stage: 24 teeth driving 60 teeth, a 2.5:1
+                reduction. The gears mesh directly, so the axle spins opposite the motor. Wheel speed drops
+                from 60 RPM at the motor to 24 RPM. Ideal wheel torque is about 3.7 N·m versus 1.47 N·m at
+                the motor. That torque assumes perfect gears, so the real value is lower. I secured the axles
+                with rubber shaft collars.
+              </p>
+            </div>
+            <div className="case-compose">
+              <img
+                src={asset("images/tractor-gears.png")}
+                alt="As-built gear train: V5 motor, 24-tooth driver, 60-tooth driven gear, 12 cm rear wheels."
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                src={asset("images/tractor-sketches.png")}
+                alt="Initial design sketches for the tractor and gear ratio."
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </article>
+
+          <article className="case-slide">
+            <div className="case-slide-copy">
+              <p className="case-kicker">Build</p>
+              <h3>Square steel frame, 33 by 29 by 12 cm</h3>
+              <p>
+                The frame is perforated C-channel and angle. The tractor weighs 3.2 kg. Rear wheels are 12 cm.
+                The first wiring came loose, so the motor and sensor cables were zip-tied down. I would zip-tie
+                those cables before the first test.
+              </p>
+            </div>
+            <div className="case-compose case-compose-photos">
+              <img
+                src={asset("images/tractor-build.png")}
+                alt="Build slide showing the square steel frame and the brain, battery, and motor on the cross plate."
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                src={asset("images/tractor-final.png")}
+                alt="Final tractor held up for a wheels-up check and sitting on the classroom floor."
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </article>
+
+          <article className="case-slide">
+            <div className="case-slide-copy">
+              <p className="case-kicker">Evidence</p>
+              <h3>Flat ground barely loaded the tractor</h3>
+              <ul>
+                <li>Motor RPM: 60 wheels up, 61 on the ground</li>
+                <li>Power: 9.24 W up, 9.32 W on the ground</li>
+                <li>Torque: 1.47 N·m up, 1.46 N·m on the ground</li>
+                <li>Speed: 15.2 cm/s measured, about 15.3 cm/s predicted</li>
+              </ul>
+              <p>
+                Ground speed stayed within 3% of the 2.5:1 prediction, so the wheels did not slip noticeably.
+                A flat lane is a light load for 3.2 kg. The competition table in the deck is blank, so I have
+                no race time to report.
+              </p>
+            </div>
+            <img
               src={asset("images/tractor-test.png")}
-              alt="Flat-ground test of motor RPM, power, and torque."
+              alt="Wheels-up versus ground test table and predicted versus actual ground speed chart."
               loading="lazy"
               decoding="async"
             />
-            <Illustration
-              src="images/tractor-illustr-machine.png"
-              alt="Illustration of a compact Team F1 rough terrain tractor."
-              caption="Illustration of the Team F1 rough terrain tractor. This is a generated picture, not a photo of the real robot."
-            />
           </article>
 
-          <article className="case-panel case-panel-1">
-            <h3 className="text-lg font-semibold text-white">Challenge and my role</h3>
-            <p className="mt-2 text-sm leading-7 text-zinc-300">
-              The tractor has to cross speed bumps, a rock garden, and a log, fast and straight. I owned the gearbox. Ishaan owned the chassis and wheels. Krishna owned the brain, battery, bumper, and ultrasonic sensor. The frame is 33 by 29 by 12 cm and the tractor weighs 3.2 kg. Rear wheels are 12 cm.
-            </p>
-            <Illustration
-              src="images/tractor-illustr-frame.png"
-              alt="Illustration of the 33 by 29 by 12 cm frame, 3.2 kg mass, and 12 cm rear wheels."
-              caption="Illustration of the frame size, 3.2 kg mass, and 12 cm rear wheels. This is a generated picture, not a photo of the real robot."
-            />
-          </article>
-
-          <article className="case-panel case-panel-2">
-            <h3 className="text-lg font-semibold text-white">Concepts</h3>
-            <p className="mt-2 text-sm leading-7 text-zinc-300">
-              The VEX V5 motor has an 18:1 cartridge. In the flat test the brain read about 60 RPM at the motor. I added one stage: 24 teeth driving 60 teeth, so the ratio is 2.5. They mesh directly, so the axle spins opposite the motor. Ideal wheel torque is about 3.7 N·m if the motor torque is 1.47 N·m and the gears are perfect. I did not measure gear loss, so 3.7 N·m is a ceiling.
-            </p>
-            <Illustration
-              src="images/tractor-illustr-motor.png"
-              alt="Illustration of a VEX V5 motor with an 18:1 cartridge and a 24-tooth gear."
-              caption="Illustration of the VEX V5 motor, 18:1 cartridge, and 24-tooth gear. This is a generated picture, not a photo of the real robot."
-            />
-            <Illustration
-              src="images/tractor-illustr-gears.png"
-              alt="Illustration of a 24-tooth gear driving a 60-tooth gear with opposite spin."
-              caption="Illustration of the 24-tooth to 60-tooth direct mesh, 2.5:1, opposite spin. This is a generated picture, not a photo of the real robot."
-            />
+          <article className="case-slide">
+            <div className="case-slide-copy">
+              <p className="case-kicker">Next time</p>
+              <h3>A harder test, earlier</h3>
+              <p>
+                Flat ground barely changed RPM, power, or torque, so it did not show how much torque the tractor needs.
+                Next time I would run a ramp or a sled. Ishaan would drive all four wheels. Krishna would
+                zip-tie the cables before the first test.
+              </p>
+            </div>
             <img
-              className="mt-4 w-full rounded-xl"
-              src={asset("images/tractor-gears.png")}
-              alt="Diagram of the 2.5 to 1 gear train."
+              src={asset("images/tractor-role.png")}
+              alt="My gearbox slide from the Team F1 deck."
               loading="lazy"
               decoding="async"
-            />
-            <p className="mt-2 text-xs text-zinc-500">Figure. Rear drive, 2.5:1, and a 3.2 kg frame.</p>
-          </article>
-
-          <article className="case-panel case-panel-3">
-            <h3 className="text-lg font-semibold text-white">Evidence</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-7 text-zinc-300">
-              <li>Motor RPM: 60 wheels up, 61 on the ground</li>
-              <li>Power: 9.24 W up, 9.32 W on the ground</li>
-              <li>Torque: 1.47 N·m up, 1.46 N·m on the ground</li>
-              <li>Speed: 15.2 cm/s measured, about 15.3 predicted</li>
-            </ul>
-            <p className="mt-3 text-sm leading-7 text-zinc-300">
-              A flat lane is a light load. The competition table was blank, so there is no race time here. Next time I would run a ramp or a sled. Ishaan would drive all four wheels. Krishna would zip-tie the cables before the first test.
-            </p>
-            <Illustration
-              src="images/tractor-illustr-test.png"
-              alt="Illustration of a flat-ground test showing motor RPM, power, and torque."
-              caption="Illustration of the flat-ground RPM, power, and torque test. This is a generated picture, not a photo of the real robot."
             />
           </article>
         </div>

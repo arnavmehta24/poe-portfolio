@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
   padding: 0 5vw;
   background: #050505;
 }
@@ -29,6 +29,13 @@
   -webkit-mask-image: linear-gradient(to bottom, black 0%, black 80%, transparent 100%);
 }
 
+.hero-kicker {
+  margin: 0 0 0.75rem;
+  color: #ce1241;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+}
+
 .hero-left {
   flex: 0 1 auto;
   display: flex;
@@ -37,7 +44,9 @@
   justify-content: center;
   margin-right: 3rem;
   min-width: 12rem;
-  max-width: 40rem;
+  width: min(44rem, 48vw);
+  max-width: 44rem;
+  overflow: visible;
 }
 
 .hero-title {
@@ -47,6 +56,7 @@
   display: flex;
   gap: 0.35em;
   flex-wrap: wrap;
+  overflow: visible;
 }
 
 .hero-title-static {

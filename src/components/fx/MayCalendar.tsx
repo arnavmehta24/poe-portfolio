@@ -1,10 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { asset } from "@/lib/assets";
-import { FocusLens } from "@/components/fx/FocusLens";
-
-const RailScene = lazy(() =>
-  import("@/components/fx/RailScene").then((module) => ({ default: module.RailScene })),
-);
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const MONTHS = [
   "January",
@@ -70,6 +64,10 @@ export function MayCalendar() {
     const node = calendarRef.current ?? rootRef.current;
     if (!node) return;
 
+    const scrollToRail = () => {
+      document.getElementById("rail")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
     if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       typeof IntersectionObserver === "undefined"
@@ -81,6 +79,7 @@ export function MayCalendar() {
 
     let timer = 0;
     let fallTimer = 0;
+    let scrollTimer = 0;
     let started = false;
 
     const observer = new IntersectionObserver(
@@ -93,6 +92,7 @@ export function MayCalendar() {
         const step = () => {
           if (current >= pages.length - 1) {
             setLanded(true);
+            scrollTimer = window.setTimeout(scrollToRail, 1500);
             return;
           }
           const leaving = pages[current];
@@ -101,7 +101,7 @@ export function MayCalendar() {
           setIndex(current);
           fallTimer = window.setTimeout(() => {
             setFalling((pagesNow) => pagesNow.filter((page) => page.stamp !== leaving.stamp));
-          }, 1180);
+          }, 1400);
           const remaining = pages.length - 1 - current;
           const delay = remaining > 8 ? 360 : remaining > 3 ? 420 : 520;
           timer = window.setTimeout(step, delay);
@@ -109,7 +109,7 @@ export function MayCalendar() {
 
         timer = window.setTimeout(step, 500);
       },
-      { threshold: 0.32 },
+      { threshold: 0.28 },
     );
 
     observer.observe(node);
@@ -117,14 +117,15 @@ export function MayCalendar() {
       observer.disconnect();
       window.clearTimeout(timer);
       window.clearTimeout(fallTimer);
+      window.clearTimeout(scrollTimer);
     };
   }, [pages]);
 
   const page = pages[index];
-  const nearMay = page.month === "April" || page.month === "May" || landed;
 
   return (
     <div ref={rootRef} className="may-stage">
+      <p className="may-calendar-label">By May I want the rail ready to test.</p>
       <div ref={calendarRef} className="may-calendar" aria-hidden="true">
         <div className="may-calendar-rings">
           <span />
@@ -143,42 +144,9 @@ export function MayCalendar() {
             </div>
           ))}
         </div>
-        <div className="may-calendar-drop" />
       </div>
-
-      <figure className={`may-rail-figure${nearMay ? " is-in" : ""}`}>
-        <img
-          src={asset("images/rail-illustr.jpg")}
-          alt="Illustration of a magnetic unloading rail with magnets and a centerline tape."
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>
-          Illustration of the electromagnetic rail. This is a generated picture, not a photo of a real rail.
-        </figcaption>
-      </figure>
-
-      <div className={`may-copy${landed ? " is-in" : ""}`}>
-        <p className="text-lg font-semibold text-white">By May, I will have the electromagnetic rail.</p>
-        <p className="max-w-2xl text-sm leading-6 text-zinc-300">
-          Build the magnetic unloading rail far enough to run the coast test: 20 runs with magnets and 20 without, tape on
-          the centerline, coil current actually off. Put the measured distance next to the 1.4 m prediction, and say which
-          one was wrong.
-        </p>
-      </div>
-
-      <div className="may-rail-model">
-        <p className="mb-3 text-xs tracking-[0.16em] text-zinc-500">3D MODEL OF THE RAIL. MOVE THE LENS TO INSPECT IT.</p>
-        <FocusLens>
-          <Suspense fallback={<div className="may-rail-fallback" />}>
-            <RailScene />
-          </Suspense>
-        </FocusLens>
-        <p className="mt-2 text-xs text-zinc-500">
-          Original 3D model of a magnetic unloading rail with magnets and tape on the centerline. It is a model, not a photo
-          of a real rail.
-        </p>
-      </div>
+      <div className="may-calendar-drop" aria-hidden="true" />
+      {landed ? <p className="may-calendar-label">The calendar is done. The rail project is next.</p> : null}
     </div>
   );
 }

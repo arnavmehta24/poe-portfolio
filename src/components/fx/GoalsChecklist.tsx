@@ -6,19 +6,16 @@ const GOALS = [
     text: "Fields. Mechanical design, robotics, and test engineering.",
     src: "images/goals-fields.jpg",
     alt: "Illustration of mechanical design, a small robot, and a test lane.",
-    caption: "Illustration of mechanical design, robotics, and test engineering. This is a generated picture, not a photo.",
   },
   {
     text: "Careers. Mechanical designer, robotics technician, or test engineer.",
     src: "images/goals-careers.jpg",
     alt: "Illustration of a mechanical designer, a robotics technician, and a test engineer.",
-    caption: "Illustration of those three careers. This is a generated picture, not a photo.",
   },
   {
     text: "Paths. A mechanical engineering bachelor’s program, or a mechatronics program with more shop time. I have not picked a school.",
     src: "images/goals-paths.jpg",
     alt: "Illustration of a university study path and a workshop study path.",
-    caption: "Illustration of a bachelor’s path and a shop-heavy path. This is a generated picture, not a photo. I have not picked a school.",
   },
 ];
 
@@ -68,7 +65,6 @@ export function GoalsChecklist() {
           >
             <figure>
               <img src={asset(goal.src)} alt={goal.alt} className="h-44 w-full object-cover sm:h-56" loading="lazy" decoding="async" />
-              <figcaption className="px-4 pt-3 text-xs text-zinc-500">{goal.caption}</figcaption>
             </figure>
             <div className="flex items-start gap-4 px-4 py-4">
               <span className={`goal-check${checked ? " is-checked" : ""}`} aria-hidden="true">
