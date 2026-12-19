@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { SchoolLogoScene } from "@/components/fx/SchoolLogoScene";
 import { initHero } from "./hero-runtime";
 
 export function AmHero() {
@@ -21,8 +22,12 @@ export function AmHero() {
             <span className="hero-title-static hero-title-wrap">Arnav Mehta Engineering Portfolio</span>
           </h1>
         </div>
+        <div className="hero-right">
+          <div className="hero-logo" aria-label="Amador Valley High School logo">
+            <SchoolLogoScene />
+          </div>
+        </div>
       </div>
-      <div className="scroll-spacer" id="spacer" />
     </section>
   );
 }

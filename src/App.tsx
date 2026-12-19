@@ -1,7 +1,7 @@
 import { AmHero } from "@/am/AmHero";
-import { AmMarqueeBand } from "@/am/AmMarqueeBand";
-import { AmProfileSection } from "@/am/AmProfileSection";
 import { GearScene } from "@/components/fx/GearScene";
+import { GoalsChecklist } from "@/components/fx/GoalsChecklist";
+import { MayCalendar } from "@/components/fx/MayCalendar";
 import { TiltCard } from "@/components/fx/TiltCard";
 import { Button } from "@/components/base/buttons/button";
 import { asset } from "@/lib/assets";
@@ -33,13 +33,12 @@ export function App() {
 
       <main>
         <AmHero />
-        <AmProfileSection />
 
         <section id="projects" className="w-full bg-black text-white">
           <div className="mx-auto w-[min(1100px,calc(100%-2rem))] border-t border-white/10 py-20">
           <h2 className="text-4xl font-semibold tracking-tight">Projects</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-zinc-400">This semester. The gearbox is the one I tell in full. Hover a card and it tilts.</p>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="projects-row mt-10">
+            <div className="projects-card">
             <TiltCard>
               <Photo src="images/tractor-gears.png" alt="Gear train diagram: V5 motor, 24-tooth driver, 60-tooth driven gear, rear wheels." caption="Figure. As-built gear train, Team F1." />
               <div className="px-4 pb-5">
@@ -49,6 +48,8 @@ export function App() {
                 <Button href="#case" color="link-color" size="sm" className="mt-3">Read the case study</Button>
               </div>
             </TiltCard>
+            </div>
+            <div className="projects-card">
             <TiltCard>
               <Photo src="images/winch-results.png" alt="Winch results for light and heavy loads, axle versus 6-inch wheel." caption="Figure. Results, October 5, 2026." />
               <div className="px-4 pb-5">
@@ -57,6 +58,8 @@ export function App() {
                 <p className="mt-2 text-xs text-zinc-500">Skills: testing, data analysis, documentation, teamwork.</p>
               </div>
             </TiltCard>
+            </div>
+            <div className="projects-card">
             <TiltCard>
               <Photo src="images/beaker-design.png" alt="Hand placing a foam-faced cam on a six-wedge puzzle plate." caption="Figure. Peg-in-hole cams, December 3, 2026." />
               <div className="px-4 pb-5">
@@ -65,6 +68,8 @@ export function App() {
                 <p className="mt-2 text-xs text-zinc-500">Skills: computer-aided design, fabrication, testing, decision matrices.</p>
               </div>
             </TiltCard>
+            </div>
+            <div className="projects-card">
             <TiltCard>
               <Photo src="images/reverse.png" alt="Visual analysis of a broken machine: 17 by 17 by 11 inches, 5 pounds, no wheels." caption="Figure. Visual analysis." />
               <div className="px-4 pb-5">
@@ -73,6 +78,8 @@ export function App() {
                 <p className="mt-2 text-xs text-zinc-500">Skills: documentation, measurement, teamwork.</p>
               </div>
             </TiltCard>
+            </div>
+            <div className="projects-card">
             <TiltCard>
               <Photo src="images/latch.png" alt="Latch design: pulling a gear pushes an axle out of a C-channel." caption="Figure. Original design. Ishaan C, Krishnabandu S, Arnav M, Ansh G, Aakarsh T, Tom S." />
               <div className="px-4 pb-5">
@@ -81,6 +88,7 @@ export function App() {
                 <p className="mt-2 text-xs text-zinc-500">Skills: sketches, mechanisms, teamwork.</p>
               </div>
             </TiltCard>
+            </div>
           </div>
           </div>
         </section>
@@ -91,7 +99,6 @@ export function App() {
               <p className="text-xs tracking-[0.2em] text-[#ce1241]">FEATURED</p>
               <h2 className="mt-3 text-4xl font-semibold tracking-tight">Rough terrain tractor</h2>
               <img className="mt-6 w-full rounded-xl" src={asset("images/tractor-test.png")} alt="Flat-ground test of motor RPM, power, and torque." />
-              <p className="mt-2 text-xs text-zinc-500">Figure. Flat-ground test. Power and torque barely moved when the wheels touched the ground.</p>
             </div>
             <div className="space-y-8 text-sm leading-7 text-zinc-300">
               <div>
@@ -147,30 +154,14 @@ export function App() {
           </div>
         </section>
 
-        <section id="goals" className="relative overflow-hidden border-t border-white/10">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(206,18,65,0.28),transparent_55%)]" />
-          <div className="relative mx-auto grid w-[min(1100px,calc(100%-2rem))] gap-10 py-20 md:grid-cols-2">
-            <div>
-              <h2 className="text-4xl font-semibold tracking-tight">Goals</h2>
-              <p className="mt-4 text-sm leading-6 text-zinc-300">Fields. Mechanical design, robotics, and test engineering. Careers. Mechanical designer, robotics technician, or test engineer. Paths. A mechanical engineering bachelor’s program, or a mechatronics program with more shop time. I have not picked a school.</p>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold">By May</h3>
-              <p className="mt-3 text-sm leading-6 text-zinc-300">Build the magnetic unloading rail far enough to run the coast test: 20 runs with magnets and 20 without, tape on the centerline, coil current actually off. Put the measured distance next to the 1.4 m prediction, and say which one was wrong.</p>
-            </div>
+        <section id="goals" className="border-t border-white/10">
+          <div className="mx-auto w-[min(1100px,calc(100%-2rem))] py-20">
+            <h2 className="text-4xl font-semibold tracking-tight">Goals</h2>
+            <GoalsChecklist />
+            <MayCalendar />
           </div>
         </section>
-        <AmMarqueeBand />
       </main>
-
-      <footer className="border-t border-white/10 px-6 py-8 text-center text-xs leading-5 text-zinc-500">
-        <p>
-          How I built this. The scroll hero, dot field, text glitch, staggered grid, marquee, and glass cube come from the animation code on arnavmehta.org (
-          <a className="text-zinc-400" href="https://github.com/arnavmehta24/AM">github.com/arnavmehta24/AM</a>
-          ). The crimson mark follows arnavmehta.com. Project cards still tilt like Aceternity UI. An AI assistant wired the files together. The numbers come from my project decks.
-        </p>
-        <p className="mt-2">Portfolio v1 · no phone number and no street address.</p>
-      </footer>
     </div>
   );
 }

@@ -33,3 +33,153 @@ body {
   text-transform: uppercase;
   line-height: 0.9;
 }
+
+.projects-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+}
+
+.projects-card {
+  flex: 0 0 min(320px, 80vw);
+  width: min(320px, 80vw);
+}
+
+.goal-check {
+  display: inline-flex;
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: 0 0 1.35rem;
+  margin-top: 0.15rem;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 0.3rem;
+  background: transparent;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.goal-check svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+}
+
+.goal-check.is-checked {
+  border-color: #ce1241;
+  background: #ce1241;
+  transform: scale(1.06);
+}
+
+.goal-check.is-checked svg {
+  animation: goal-check-draw 280ms ease forwards;
+}
+
+@keyframes goal-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.may-calendar {
+  width: min(220px, 70vw);
+  perspective: 900px;
+}
+
+.may-calendar-rings {
+  display: flex;
+  justify-content: space-evenly;
+  height: 18px;
+}
+
+.may-calendar-rings span {
+  width: 14px;
+  height: 18px;
+  border: 3px solid #d4d4d8;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+
+.may-calendar-page {
+  position: relative;
+  height: 230px;
+  transform-style: preserve-3d;
+  transform-origin: top center;
+}
+
+.may-calendar-page.is-flipping {
+  animation: calendar-flip 70ms linear;
+}
+
+.may-calendar-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.4rem 0.4rem 0.8rem 0.8rem;
+  background: #f4f1ea;
+  color: #1a1814;
+  backface-visibility: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.may-calendar-back {
+  transform: rotateX(180deg);
+}
+
+.may-calendar-month {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ce1241;
+}
+
+.may-calendar-day {
+  margin: 0.2rem 0 0;
+  font-size: 4.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.may-calendar-year {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: #5e574c;
+}
+
+@keyframes calendar-flip {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotateX(-180deg);
+  }
+}
+
+.lazy-slot {
+  min-height: 70vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal-check,
+  .goal-check svg,
+  .may-calendar-page.is-flipping {
+    animation: none;
+    transition: none;
+  }
+
+  .goal-check.is-checked svg {
+    stroke-dashoffset: 0;
+  }
+}
