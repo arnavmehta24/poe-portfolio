@@ -1,5 +1,5 @@
-import { lazy, Suspense } from "react";
 import { AmHero } from "@/am/AmHero";
+import { CaseStudy } from "@/components/fx/CaseStudy";
 import { GoalsChecklist } from "@/components/fx/GoalsChecklist";
 import { LazySection } from "@/components/fx/LazySection";
 import { ProjectScroll } from "@/components/fx/ProjectScroll";
@@ -7,10 +7,6 @@ import { MayCalendar } from "@/components/fx/MayCalendar";
 import { TiltCard } from "@/components/fx/TiltCard";
 import { Button } from "@/components/base/buttons/button";
 import { asset } from "@/lib/assets";
-
-const GearScene = lazy(() =>
-  import("@/components/fx/GearScene").then((module) => ({ default: module.GearScene })),
-);
 
 function Photo({ src, alt, caption }: { src: string; alt: string; caption: string }) {
   return (
@@ -101,42 +97,8 @@ export function App() {
           </div>
         </LazySection>
 
-        <LazySection id="case" className="border-t border-white/10" minHeight="90vh">
-          <div className="mx-auto grid w-[min(1100px,calc(100%-2rem))] gap-10 py-20 md:grid-cols-[0.9fr_1.1fr]">
-            <div className="md:sticky md:top-24 md:self-start">
-              <p className="text-xs tracking-[0.2em] text-[#ce1241]">FEATURED</p>
-              <h2 className="mt-3 text-4xl font-semibold tracking-tight">Rough terrain tractor</h2>
-              <img className="mt-6 w-full rounded-xl" src={asset("images/tractor-test.png")} alt="Flat-ground test of motor RPM, power, and torque." loading="lazy" decoding="async" />
-            </div>
-            <div className="space-y-8 text-sm leading-7 text-zinc-300">
-              <div>
-                <h3 className="text-lg font-semibold text-white">Challenge and my role</h3>
-                <p className="mt-2">The tractor has to cross speed bumps, a rock garden, and a log, fast and straight. I owned the gearbox. Ishaan owned the chassis and wheels. Krishna owned the brain, battery, bumper, and ultrasonic sensor. The frame is 33 by 29 by 12 cm and the tractor weighs 3.2 kg. Rear wheels are 12 cm.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-white">Concepts</h3>
-                <p className="mt-2">The VEX V5 motor has an 18:1 cartridge. In the flat test the brain read about 60 RPM at the motor. I added one stage: 24 teeth driving 60 teeth, so the ratio is 2.5. They mesh directly, so the axle spins opposite the motor. Ideal wheel torque is about 3.7 N·m if the motor torque is 1.47 N·m and the gears are perfect. I did not measure gear loss, so 3.7 N·m is a ceiling.</p>
-                <div className="mt-4 h-56 rounded-xl border border-white/10 bg-black/40">
-                  <Suspense fallback={null}>
-                    <GearScene />
-                  </Suspense>
-                </div>
-                <p className="mt-2 text-xs text-zinc-500">A 3D gear for the 2.5:1 stage. It is a model, not a photo of the robot.</p>
-                <img className="mt-4 w-full rounded-xl" src={asset("images/tractor-gears.png")} alt="Diagram of the 2.5 to 1 gear train." loading="lazy" decoding="async" />
-                <p className="mt-2 text-xs text-zinc-500">Figure. Rear drive, 2.5:1, and a 3.2 kg frame.</p>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-white">Evidence</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-5">
-                  <li>Motor RPM: 60 wheels up, 61 on the ground</li>
-                  <li>Power: 9.24 W up, 9.32 W on the ground</li>
-                  <li>Torque: 1.47 N·m up, 1.46 N·m on the ground</li>
-                  <li>Speed: 15.2 cm/s measured, about 15.3 predicted</li>
-                </ul>
-                <p className="mt-3">A flat lane is a light load. The competition table was blank, so there is no race time here. Next time I would run a ramp or a sled. Ishaan would drive all four wheels. Krishna would zip-tie the cables before the first test.</p>
-              </div>
-            </div>
-          </div>
+        <LazySection id="case" className="border-t border-white/10" minHeight="280vh">
+          <CaseStudy />
         </LazySection>
 
         <LazySection id="resume" className="border-t border-white/10" minHeight="70vh">
