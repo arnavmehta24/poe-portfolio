@@ -170,7 +170,7 @@ body {
   transform-origin: top center;
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  animation: calendar-fall 1400ms cubic-bezier(0.22, 0.08, 0.28, 1) forwards;
+  animation: calendar-fall 1600ms cubic-bezier(0.2, 0.7, 0.25, 1) forwards;
 }
 
 .may-calendar-falling.is-alt {
@@ -200,46 +200,46 @@ body {
 
 @keyframes calendar-fall {
   0% {
-    transform: translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg);
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg) rotateY(0deg);
     opacity: 1;
   }
-  14% {
-    transform: translate3d(0, 10px, 40px) rotateX(-38deg) rotateZ(-3deg);
+  16% {
+    transform: translate3d(8px, 6px, 30px) rotateX(-62deg) rotateZ(-6deg) rotateY(8deg);
     opacity: 1;
   }
-  38% {
-    transform: translate3d(-18px, 34%, 20px) rotateX(-18deg) rotateZ(-11deg);
+  34% {
+    transform: translate3d(28px, 18%, 18px) rotateX(-28deg) rotateZ(14deg) rotateY(-10deg);
     opacity: 1;
   }
-  68% {
-    transform: translate3d(22px, 78%, 0) rotateX(12deg) rotateZ(9deg);
+  58% {
+    transform: translate3d(-16px, 62%, 8px) rotateX(18deg) rotateZ(-16deg) rotateY(12deg);
     opacity: 1;
   }
   100% {
-    transform: translate3d(-10px, 148%, 0) rotateX(18deg) rotateZ(-8deg);
+    transform: translate3d(10px, 168%, 0) rotateX(32deg) rotateZ(10deg) rotateY(-8deg);
     opacity: 1;
   }
 }
 
 @keyframes calendar-fall-alt {
   0% {
-    transform: translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg);
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateZ(0deg) rotateY(0deg);
     opacity: 1;
   }
-  14% {
-    transform: translate3d(0, 10px, 40px) rotateX(-34deg) rotateZ(4deg);
+  16% {
+    transform: translate3d(-6px, 8px, 28px) rotateX(-58deg) rotateZ(7deg) rotateY(-9deg);
     opacity: 1;
   }
-  38% {
-    transform: translate3d(20px, 36%, 16px) rotateX(-16deg) rotateZ(12deg);
+  34% {
+    transform: translate3d(-30px, 20%, 16px) rotateX(-24deg) rotateZ(-13deg) rotateY(11deg);
     opacity: 1;
   }
-  68% {
-    transform: translate3d(-24px, 80%, 0) rotateX(10deg) rotateZ(-8deg);
+  58% {
+    transform: translate3d(18px, 64%, 6px) rotateX(16deg) rotateZ(15deg) rotateY(-10deg);
     opacity: 1;
   }
   100% {
-    transform: translate3d(12px, 152%, 0) rotateX(16deg) rotateZ(8deg);
+    transform: translate3d(-12px, 172%, 0) rotateX(28deg) rotateZ(-12deg) rotateY(9deg);
     opacity: 1;
   }
 }
@@ -350,9 +350,10 @@ body {
 
 .neon-name-canvas {
   position: absolute;
-  top: -96px;
-  left: -96px;
+  top: -220px;
+  left: -220px;
   display: block;
+  overflow: visible;
   background: transparent;
   pointer-events: auto;
 }
@@ -371,11 +372,35 @@ body {
   overflow: visible;
 }
 
-.hero-title-support {
+.project-deck {
+  margin-top: 3.5rem;
+}
+
+.project-deck h3 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.project-deck p {
+  margin: 0.75rem 0 0;
+  max-width: 46rem;
   color: #f4efe8;
-  font-size: clamp(1rem, 2vw, 1.35rem);
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.project-slides {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.project-slides img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #0b0b0b;
+  border-radius: 0.6rem;
 }
 
 .lazy-slot {
@@ -550,7 +575,7 @@ body {
 
 .resume-card:hover img,
 .resume-card:focus-visible img {
-  transform: scale(1.05);
+  transform: none;
 }
 
 .resume-card img {
@@ -559,8 +584,26 @@ body {
 
 .resume-card img {
   width: 100%;
-  height: 300px;
-  object-fit: cover;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  background: #111;
+}
+
+.resume-document {
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid rgba(244, 239, 232, 0.12);
+  border-radius: 1.1rem;
+  background: #0b0b0b;
+}
+
+.resume-document iframe {
+  display: block;
+  width: 100%;
+  min-height: 88vh;
+  border: 0;
+  background: #fff;
 }
 
 .resume-card-copy {
@@ -737,7 +780,11 @@ body {
   }
 
   .resume-card img {
-    height: 200px;
+    height: auto;
+  }
+
+  .resume-document iframe {
+    min-height: 70vh;
   }
 }
 

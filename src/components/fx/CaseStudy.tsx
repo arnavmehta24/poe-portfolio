@@ -81,7 +81,7 @@ export function CaseStudy() {
               </p>
             </div>
             <img
-              src={asset("images/tractor-cover.png")}
+              src={asset("images/slides/tractor-01.png")}
               alt="Team F1 rough terrain tractor on a classroom table, from the project slide deck."
               loading="lazy"
               decoding="async"
@@ -100,7 +100,7 @@ export function CaseStudy() {
               </p>
             </div>
             <img
-              src={asset("images/tractor-challenge.png")}
+              src={asset("images/slides/tractor-02.png")}
               alt="Slide listing the three rough-terrain zones and the scoring rule."
               loading="lazy"
               decoding="async"
@@ -121,13 +121,13 @@ export function CaseStudy() {
             </div>
             <div className="case-compose">
               <img
-                src={asset("images/tractor-gears.png")}
+                src={asset("images/slides/tractor-03.png")}
                 alt="As-built gear train: V5 motor, 24-tooth driver, 60-tooth driven gear, 12 cm rear wheels."
                 loading="lazy"
                 decoding="async"
               />
               <img
-                src={asset("images/tractor-sketches.png")}
+                src={asset("images/slides/tractor-05.png")}
                 alt="Initial design sketches for the tractor and gear ratio."
                 loading="lazy"
                 decoding="async"
@@ -147,13 +147,13 @@ export function CaseStudy() {
             </div>
             <div className="case-compose case-compose-photos">
               <img
-                src={asset("images/tractor-build.png")}
+                src={asset("images/slides/tractor-06.png")}
                 alt="Build slide showing the square steel frame and the brain, battery, and motor on the cross plate."
                 loading="lazy"
                 decoding="async"
               />
               <img
-                src={asset("images/tractor-final.png")}
+                src={asset("images/slides/tractor-08.png")}
                 alt="Final tractor held up for a wheels-up check and sitting on the classroom floor."
                 loading="lazy"
                 decoding="async"
@@ -178,7 +178,7 @@ export function CaseStudy() {
               </p>
             </div>
             <img
-              src={asset("images/tractor-test.png")}
+              src={asset("images/slides/tractor-07.png")}
               alt="Wheels-up versus ground test table and predicted versus actual ground speed chart."
               loading="lazy"
               decoding="async"
@@ -196,7 +196,7 @@ export function CaseStudy() {
               </p>
             </div>
             <img
-              src={asset("images/tractor-role.png")}
+              src={asset("images/slides/tractor-16.png")}
               alt="My gearbox slide from the Team F1 deck."
               loading="lazy"
               decoding="async"

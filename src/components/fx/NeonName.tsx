@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 const HEAT = ["#f4efe8", "#f0c4c0", "#e07a86", "#ce1241", "#9a0e32", "#f4efe8", "#ce1241"];
-const GLOW_PAD = 96;
+const GLOW_PAD = 220;
 
 export function NeonName({ text = "Arnav Mehta" }: { text?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);

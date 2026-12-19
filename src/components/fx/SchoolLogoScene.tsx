@@ -14,11 +14,11 @@ function LogoMesh({ texture }: { texture: Texture }) {
   return (
     <group ref={group} rotation={[-0.14, 0.08, 0]}>
       <mesh>
-        <planeGeometry args={[2.7, 2.7]} />
+        <planeGeometry args={[3.35, 3.35]} />
         <meshBasicMaterial map={texture} transparent depthWrite={false} />
       </mesh>
       <mesh rotation={[0, Math.PI, 0]}>
-        <planeGeometry args={[2.7, 2.7]} />
+        <planeGeometry args={[3.35, 3.35]} />
         <meshBasicMaterial map={texture} transparent depthWrite={false} />
       </mesh>
     </group>
@@ -51,7 +51,7 @@ export function SchoolLogoScene() {
   }, []);
 
   return (
-    <Canvas camera={{ position: [0.12, 0.06, 4.15], fov: 38 }} gl={{ alpha: true, antialias: true }}>
+    <Canvas camera={{ position: [0.12, 0.06, 3.55], fov: 38 }} gl={{ alpha: true, antialias: true }}>
       <ambientLight intensity={1.3} />
       <directionalLight position={[3, 2, 4]} intensity={2.2} />
       {texture ? <LogoMesh texture={texture} /> : null}

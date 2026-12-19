@@ -5,32 +5,26 @@ const SKILLS = [
   {
     title: "Gearbox design",
     body: "I built the Team F1 one-stage gearbox: 24 teeth driving 60 teeth, a 2.5:1 reduction on a VEX V5 motor with an 18:1 cartridge.",
-    src: "images/tractor-gears.png",
+    src: "images/slides/tractor-03.png",
     alt: "Team F1 gear-train slide: 24-tooth driver, 60-tooth driven gear, 2.5:1 reduction.",
   },
   {
     title: "Measured tests",
     body: "I used the brain readings for motor RPM, power, and torque, then compared ground speed with the 2.5:1 prediction.",
-    src: "images/tractor-test.png",
+    src: "images/slides/tractor-07.png",
     alt: "Tractor testing slide with RPM, power, torque, and ground speed.",
   },
   {
     title: "VEX programming",
     body: "On the winch retrofit I put the code into the brain, helped design and build, and tested the axle against a 6-inch wheel.",
-    src: "images/winch-results.png",
+    src: "images/slides/winch-10.png",
     alt: "Winch results slide comparing the axle and the 6-inch wheel.",
-  },
-  {
-    title: "3D-printed design",
-    body: "With Ishaan and Krishna I worked on a 3D-printed puzzle plate and swappable cams for 16, 22, and 30 cm beakers.",
-    src: "images/beaker-design.png",
-    alt: "Beaker challenge slide showing the 3D-printed plate and a foam-faced cam.",
   },
   {
     title: "PLA fabrication",
     body: "The beaker holder is classroom PLA: a six-wedge plate, peg-in-hole cams, and foam grip pads. Print cost was $4.25.",
-    src: "images/beaker-design.png",
-    alt: "Hand placing a foam-faced cam on the printed six-wedge beaker plate.",
+    src: "images/slides/beaker-09.png",
+    alt: "Six-wedge interlocking puzzle plate from the beaker challenge deck.",
   },
   {
     title: "Neural networks and PINNs",
@@ -73,6 +67,10 @@ export function ResumeSection() {
             </span>
           </button>
         ))}
+      </div>
+
+      <div className="resume-document">
+        <iframe title="Arnav Mehta resume" src={asset("resume.pdf")} />
       </div>
 
       <div className={`resume-scroll${scrollOpen ? " is-open" : ""}`}>

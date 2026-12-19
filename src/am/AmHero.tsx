@@ -24,7 +24,6 @@ export function AmHero() {
           <p className="hero-kicker">PRINCIPLES OF ENGINEERING</p>
           <h1 className="hero-title">
             <NeonName text="Arnav Mehta" />
-            <span className="hero-title-support">Engineering Portfolio</span>
           </h1>
         </div>
         <div className="hero-right">

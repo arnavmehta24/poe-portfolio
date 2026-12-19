@@ -101,7 +101,7 @@ export function MayCalendar() {
           setIndex(current);
           fallTimer = window.setTimeout(() => {
             setFalling((pagesNow) => pagesNow.filter((page) => page.stamp !== leaving.stamp));
-          }, 1400);
+          }, 1600);
           const remaining = pages.length - 1 - current;
           const delay = remaining > 8 ? 360 : remaining > 3 ? 420 : 520;
           timer = window.setTimeout(step, delay);
