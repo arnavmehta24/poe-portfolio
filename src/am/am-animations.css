@@ -54,6 +54,10 @@
   white-space: nowrap;
 }
 
+.hero-title-wrap {
+  white-space: normal;
+}
+
 .hero-right {
   position: relative;
   flex: 0 1 auto;

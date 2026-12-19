@@ -90,7 +90,6 @@ export function App() {
             <div className="md:sticky md:top-24 md:self-start">
               <p className="text-xs tracking-[0.2em] text-[#ce1241]">FEATURED</p>
               <h2 className="mt-3 text-4xl font-semibold tracking-tight">Rough terrain tractor</h2>
-              <p className="mt-4 text-sm leading-6 text-zinc-400">Team F1. Ishaan C, Krishna S, and me. Score is time times average distance from the centerline. Lowest score wins.</p>
               <img className="mt-6 w-full rounded-xl" src={asset("images/tractor-test.png")} alt="Flat-ground test of motor RPM, power, and torque." />
               <p className="mt-2 text-xs text-zinc-500">Figure. Flat-ground test. Power and torque barely moved when the wheels touched the ground.</p>
             </div>
