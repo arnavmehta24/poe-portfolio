@@ -57,20 +57,25 @@ body {
   flex: 0 0 100vw;
   width: 100vw;
   box-sizing: border-box;
-  padding: 2rem 6vw 0;
+  padding: 1.5rem 6vw 0;
 }
 
-.projects-card h3 {
-  margin: 0;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+.projects-card-kicker {
+  margin: 0 0 0.8rem;
+  color: #ce1241;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-.projects-card p {
-  margin: 0.75rem 0 0;
-  max-width: 46rem;
-  color: #f4efe8;
-  font-size: 1.02rem;
-  line-height: 1.65;
+.projects-card img {
+  display: block;
+  width: min(100%, 980px);
+  height: min(68vh, 620px);
+  margin: 0 auto;
+  object-fit: contain;
+  background: #0b0b0b;
+  border-radius: 0.6rem;
 }
 
 .goal-check {
@@ -419,22 +424,6 @@ body {
   line-height: 1.65;
 }
 
-.project-slides {
-  display: flex;
-  gap: 1rem;
-  margin-top: 1.25rem;
-  overflow-x: auto;
-  padding-bottom: 0.5rem;
-}
-
-.project-slides img {
-  flex: 0 0 min(72vw, 820px);
-  width: min(72vw, 820px);
-  height: auto;
-  object-fit: contain;
-  background: #0b0b0b;
-  border-radius: 0.6rem;
-}
 
 .lazy-slot {
   min-height: 70vh;
