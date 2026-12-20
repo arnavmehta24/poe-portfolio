@@ -12,11 +12,18 @@ export function LazySection({ id, className, minHeight = "70vh", children }: Laz
   const [ready, setReady] = useState(() => typeof IntersectionObserver === "undefined");
 
   useEffect(() => {
-    if (ready) return;
+    const reveal = () => setReady(true);
+    window.addEventListener("portfolio:reveal-all", reveal);
+    if (window.location.hash === `#${id}`) setReady(true);
+
+    if (ready) {
+      return () => window.removeEventListener("portfolio:reveal-all", reveal);
+    }
+
     const node = ref.current;
     if (!node || typeof IntersectionObserver === "undefined") {
       setReady(true);
-      return;
+      return () => window.removeEventListener("portfolio:reveal-all", reveal);
     }
 
     const observer = new IntersectionObserver(
@@ -29,8 +36,11 @@ export function LazySection({ id, className, minHeight = "70vh", children }: Laz
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
-  }, [ready]);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("portfolio:reveal-all", reveal);
+    };
+  }, [id, ready]);
 
   return (
     <section

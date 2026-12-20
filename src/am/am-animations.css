@@ -80,8 +80,8 @@
 }
 
 .hero-logo {
-  width: min(58vw, 680px);
-  height: min(58vw, 680px);
+  width: min(46vw, 540px);
+  height: min(46vw, 540px);
 }
 
 .hero-logo canvas {

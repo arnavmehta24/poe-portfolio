@@ -69,9 +69,54 @@ export function ResumeSection() {
         ))}
       </div>
 
-      <div className="resume-document">
-        <iframe title="Arnav Mehta resume" src={asset("resume.pdf")} />
-      </div>
+      <article className="resume-document">
+        <h3>Arnav Mehta</h3>
+        <p className="resume-document-kicker">Principles of Engineering</p>
+        <p>Computer-aided design, VEX robotics, gearbox design, and measured tests.</p>
+
+        <h4>Skills</h4>
+        <ul>
+          <li>Gearbox design: 24 teeth driving 60 teeth, a 2.5:1 reduction</li>
+          <li>VEX programming on the winch brain</li>
+          <li>Computer-aided design and PLA printing</li>
+          <li>Motor tests for RPM, power, torque, and ground speed</li>
+          <li>Neural networks and physics-informed neural networks in PyTorch</li>
+        </ul>
+
+        <h4>Rough terrain tractor, Team F1</h4>
+        <p>
+          I built the one-stage gearbox on a VEX V5 motor with an 18:1 cartridge. Ideal wheel torque is about
+          3.7 N·m. Motor torque is 1.47 N·m. Ground speed was 15.2 cm/s. I had predicted about 15.3 cm/s.
+        </p>
+
+        <h4>Winch retrofit</h4>
+        <p>
+          I programmed the brain and tested a bare axle against a 6-inch wheel. The wheel was 13% faster on
+          the light load and 20% faster on the heavy load. Input energy stayed within about ±10%.
+        </p>
+
+        <h4>Beaker challenge</h4>
+        <p>
+          I worked on a holder for 16, 22, and 30 cm beakers. The cams matched 132.5, 180, and 260 mm. The
+          holder is 1.8 cm tall. The print cost $4.25.
+        </p>
+
+        <h4>Electromagnetic unloading rail</h4>
+        <p>
+          The classroom design uses a 45 g car, ceramic magnets, and one push that turns off. The score is
+          coast distance. At least 1.4 m is a prediction. It is not built or measured yet.
+        </p>
+
+        <h4>Introduction to Engineering Design</h4>
+        <p>
+          I reverse-engineered a mechanical pencil, built tennis automata, and drew latch sketches for a VEX
+          C-channel latch.
+        </p>
+
+        <a className="resume-pdf-link" href={asset("resume.pdf")}>
+          Download the printable resume
+        </a>
+      </article>
 
       <div className={`resume-scroll${scrollOpen ? " is-open" : ""}`}>
         <button

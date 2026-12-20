@@ -62,7 +62,6 @@ const PROJECTS: Project[] = [
     title: "Latch",
     body: "I drew the sketches. Pull the gear and it pushes the axle out of the C-channel, so the other channel can move. My teammates said it is large, heavy, and not always reliable.",
     slides: [
-      { src: "images/slides/latch-02.png", alt: "Latch design: pull the gear and the axle comes out of the C-channel." },
       { src: "images/slides/latch-03.png", alt: "Latch tests with the C-channel, gear, and notebook sketch." },
       { src: "images/slides/latch-04.png", alt: "Latch sketches in the notebook, with the chosen design circled." },
       { src: "images/slides/latch-05.png", alt: "Latch team notes, including that I drew the sketches." },

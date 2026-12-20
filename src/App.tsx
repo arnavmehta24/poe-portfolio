@@ -39,8 +39,8 @@ export function App() {
           </div>
         </LazySection>
 
-        <LazySection id="goals" className="border-t border-white/10 overflow-visible" minHeight="80vh">
-          <div className="goals-calendar-wrap mx-auto w-[min(1100px,calc(100%-2rem))] overflow-visible py-20">
+        <LazySection id="goals" className="border-t border-white/10 overflow-hidden" minHeight="80vh">
+          <div className="goals-calendar-wrap mx-auto w-[min(1100px,calc(100%-2rem))] overflow-hidden py-20">
             <h2 className="text-4xl font-semibold tracking-tight">Goals</h2>
             <GoalsChecklist />
             <MayCalendar />

@@ -18,6 +18,11 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id],
+.hero[id] {
+  scroll-margin-top: 56px;
+}
+
 body {
   margin: 0;
   color: #fff;
@@ -105,6 +110,12 @@ body {
 .may-stage {
   margin-top: 3rem;
   overflow: visible;
+}
+
+#goals,
+.goals-calendar-wrap,
+.may-stage {
+  overflow: hidden;
 }
 
 .may-calendar-label {
@@ -475,6 +486,7 @@ body {
   height: 100%;
   width: max-content;
   will-change: transform;
+  transition: transform 420ms ease;
 }
 
 .case-slide {
@@ -486,6 +498,7 @@ body {
   height: 100%;
   padding: 4vh 6vw;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .case-slide-copy h2,
@@ -520,6 +533,7 @@ body {
 
 .case-slide img {
   width: 100%;
+  max-width: 100%;
   height: min(74vh, 680px);
   max-height: calc(100vh - 7rem);
   object-fit: contain;
@@ -597,18 +611,46 @@ body {
 
 .resume-document {
   margin-top: 2rem;
-  padding: 1rem;
-  border: 1px solid rgba(244, 239, 232, 0.12);
-  border-radius: 1.1rem;
-  background: #0b0b0b;
+  padding: 2rem 2.1rem 2.2rem;
+  border-radius: 0.4rem;
+  background: #f7f4ee;
+  color: #1a1814;
 }
 
-.resume-document iframe {
-  display: block;
-  width: 100%;
-  min-height: 88vh;
-  border: 0;
-  background: #fff;
+.resume-document h3 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+.resume-document-kicker {
+  margin: 0.35rem 0 0;
+  color: #9c3d1a;
+}
+
+.resume-document h4 {
+  margin: 1.35rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.resume-document p,
+.resume-document li {
+  margin: 0.35rem 0 0;
+  max-width: 46rem;
+  color: #2a2622;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.resume-document ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.resume-document .resume-pdf-link {
+  display: inline-block;
+  margin-top: 1.4rem;
+  color: #9c3d1a;
 }
 
 .resume-card-copy {
@@ -788,8 +830,8 @@ body {
     height: auto;
   }
 
-  .resume-document iframe {
-    min-height: 70vh;
+  .resume-document {
+    padding: 1.3rem 1.15rem 1.5rem;
   }
 }
 

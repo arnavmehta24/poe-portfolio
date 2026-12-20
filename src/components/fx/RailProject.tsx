@@ -37,8 +37,7 @@ export function RailProject() {
           <p>
             The design files describe a captive ferrite rail. The car stays in contact and is guided. Wheels,
             side rollers, and anti-lift wings still carry load. I have a paper design and computer models.
-            Nothing physical is proven. Magnet force, coils, heat, containment, and coast are still marked
-            PHYSICAL_PENDING. There is no measurements folder with lab rows.
+            Nothing physical is proven yet. I have not measured magnet force, the coils, heat, containment, or coast.
           </p>
         </article>
         <article>

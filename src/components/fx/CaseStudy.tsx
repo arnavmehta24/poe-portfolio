@@ -20,8 +20,7 @@ export function CaseStudy() {
         section.style.height = "";
         return;
       }
-      const travel = Math.max(track.scrollWidth - window.innerWidth, window.innerWidth);
-      section.style.height = `${window.innerHeight + travel}px`;
+      section.style.height = `${window.innerHeight * PANELS}px`;
     };
 
     const apply = () => {
@@ -33,8 +32,8 @@ export function CaseStudy() {
       const rect = section.getBoundingClientRect();
       const travel = Math.max(section.offsetHeight - window.innerHeight, 1);
       const progress = Math.min(Math.max(-rect.top / travel, 0), 1);
-      const maxX = Math.max(track.scrollWidth - window.innerWidth, 0);
-      track.style.transform = `translate3d(${-progress * maxX}px, 0, 0)`;
+      const index = Math.min(PANELS - 1, Math.round(progress * (PANELS - 1)));
+      track.style.transform = `translate3d(${-index * window.innerWidth}px, 0, 0)`;
     };
 
     const onScroll = () => {
