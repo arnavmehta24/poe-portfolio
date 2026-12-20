@@ -9,22 +9,21 @@ export function ProjectScroll({ children }: { children: ReactNode }) {
     if (!node) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let frame = 0;
-    let last = performance.now();
-
-    const tick = (now: number) => {
-      const delta = now - last;
-      last = now;
-      if (!paused.current) {
-        node.scrollLeft += delta * 0.16;
-        const loopAt = node.scrollWidth / 2;
-        if (loopAt > 0 && node.scrollLeft >= loopAt) node.scrollLeft -= loopAt;
+    const step = () => {
+      if (paused.current) return;
+      const width = node.clientWidth;
+      const loopAt = node.scrollWidth / 2;
+      if (width <= 0 || loopAt <= 0) return;
+      const next = Math.round(node.scrollLeft / width) * width + width;
+      if (next >= loopAt) {
+        node.scrollLeft = next - loopAt;
+        return;
       }
-      frame = requestAnimationFrame(tick);
+      node.scrollTo({ left: next, behavior: "smooth" });
     };
 
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    const timer = window.setInterval(step, 2800);
+    return () => window.clearInterval(timer);
   }, []);
 
   return (

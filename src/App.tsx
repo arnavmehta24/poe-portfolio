@@ -17,7 +17,7 @@ export function App() {
         <AmHero />
 
         <LazySection id="projects" className="w-full bg-black text-white" minHeight="80vh">
-          <div className="border-t border-white/10 py-20">
+          <div className="border-t border-white/10 pt-16 pb-12">
             <div className="mx-auto w-[min(1100px,calc(100%-2rem))]">
               <h2 className="text-4xl font-semibold tracking-tight">Projects</h2>
             </div>
