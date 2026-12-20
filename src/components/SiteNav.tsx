@@ -2,6 +2,7 @@ import type { MouseEvent } from "react";
 
 const LINKS = [
   { href: "#top", label: "Home" },
+  { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
   { href: "#case", label: "Case study" },
   { href: "#resume", label: "Resume" },

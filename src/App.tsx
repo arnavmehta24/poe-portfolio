@@ -1,7 +1,9 @@
 import { AmHero } from "@/am/AmHero";
+import { AboutMe } from "@/components/fx/AboutMe";
 import { CaseStudy } from "@/components/fx/CaseStudy";
 import { GoalsChecklist } from "@/components/fx/GoalsChecklist";
 import { LazySection } from "@/components/fx/LazySection";
+import { ProjectCards } from "@/components/fx/ProjectCards";
 import { ProjectDecks } from "@/components/fx/ProjectDecks";
 import { MayCalendar } from "@/components/fx/MayCalendar";
 import { RailProject } from "@/components/fx/RailProject";
@@ -16,10 +18,15 @@ export function App() {
       <main>
         <AmHero />
 
+        <LazySection id="about" className="border-t border-white/10" minHeight="70vh">
+          <AboutMe />
+        </LazySection>
+
         <LazySection id="projects" className="w-full bg-black text-white" minHeight="80vh">
           <div className="border-t border-white/10 pt-16 pb-12">
             <div className="mx-auto w-[min(1100px,calc(100%-2rem))]">
               <h2 className="text-4xl font-semibold tracking-tight">Projects</h2>
+              <ProjectCards />
             </div>
             <ProjectDecks />
           </div>

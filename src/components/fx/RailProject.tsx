@@ -13,22 +13,34 @@ export function RailProject() {
       </p>
 
       <div className="rail-gallery">
-        <img
-          src={asset("images/rail-assembly.png")}
-          alt="CAD of the EMR-MU-2 banked ring."
-        />
-        <img
-          src={asset("images/rail-geometry.png")}
-          alt="Top and isometric CAD views of EMR-MU-2."
-        />
-        <img
-          src={asset("images/rail-stl.png")}
-          alt="STL snapshot of the EMR-MU-2 assembly."
-        />
-        <img
-          src={asset("images/rail-studio.png")}
-          alt="Red car on a banked sector with ceramic blocks and coils."
-        />
+        <figure>
+          <img
+            src={asset("images/rail-assembly.png")}
+            alt="CAD of the EMR-MU-2 banked ring."
+          />
+          <figcaption className="image-caption">This is an image of the rail.</figcaption>
+        </figure>
+        <figure>
+          <img
+            src={asset("images/rail-geometry.png")}
+            alt="Top and isometric CAD views of EMR-MU-2."
+          />
+          <figcaption className="image-caption">This is an image of the views.</figcaption>
+        </figure>
+        <figure>
+          <img
+            src={asset("images/rail-stl.png")}
+            alt="STL snapshot of the EMR-MU-2 assembly."
+          />
+          <figcaption className="image-caption">This is an image of the model.</figcaption>
+        </figure>
+        <figure>
+          <img
+            src={asset("images/rail-studio.png")}
+            alt="Red car on a banked sector with ceramic blocks and coils."
+          />
+          <figcaption className="image-caption">This is an image of the car.</figcaption>
+        </figure>
       </div>
 
       <div className="rail-facts">

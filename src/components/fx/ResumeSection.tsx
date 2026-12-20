@@ -7,30 +7,35 @@ const SKILLS = [
     body: "I built the Team F1 one-stage gearbox. 24 teeth drive 60 teeth, a 2.5:1 reduction, on a VEX V5 motor with an 18:1 cartridge.",
     src: "images/slides/tractor-03.png",
     alt: "Team F1 gear train: 24-tooth driver, 60-tooth driven gear, 2.5:1.",
+    caption: "This is an image of the gear train.",
   },
   {
     title: "Measured tests",
     body: "I read motor RPM, power, and torque off the brain, then compared ground speed with the 2.5:1 prediction.",
     src: "images/slides/tractor-07.png",
     alt: "Tractor tests for RPM, power, torque, and ground speed.",
+    caption: "This is an image of the measurements.",
   },
   {
     title: "VEX programming",
     body: "On the winch retrofit I put the code in the brain, helped design and build, and tested a bare axle against a 6-inch wheel.",
     src: "images/slides/winch-10.png",
     alt: "Winch results for the axle and the 6-inch wheel.",
+    caption: "This is an image of the results.",
   },
   {
     title: "PLA fabrication",
     body: "The beaker holder is classroom PLA: a six-wedge plate, peg-in-hole cams, and foam grip pads. The print cost $4.25.",
     src: "images/slides/beaker-09.png",
     alt: "Six-wedge puzzle plate from the beaker challenge.",
+    caption: "This is an image of the plate.",
   },
   {
     title: "Neural networks and PINNs",
     body: "I train a PyTorch DNN and a physics-informed neural network for the 1D advection equation. The PINN adds a physics loss from that PDE.",
     src: "images/pinn-sine-test.png",
     alt: "Sine-wave test: solver target next to a PINN prediction.",
+    caption: "This is an image of the results.",
   },
 ];
 
@@ -61,6 +66,7 @@ export function ResumeSection() {
             onClick={() => setOpenSkill(skill)}
           >
             <img src={asset(skill.src)} alt={skill.alt} loading="lazy" decoding="async" />
+            <span className="image-caption">{skill.caption}</span>
             <span className="resume-card-copy">
               <strong>{skill.title}</strong>
               <span>{skill.body}</span>

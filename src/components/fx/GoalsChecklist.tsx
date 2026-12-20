@@ -64,6 +64,7 @@ export function GoalsChecklist() {
             className="overflow-hidden rounded-2xl border border-white/10 bg-white/5"
           >
             <img src={asset(goal.src)} alt={goal.alt} className="h-44 w-full object-cover sm:h-56" loading="lazy" decoding="async" />
+            <p className="image-caption">This is an image of the goal.</p>
             <div className="flex items-start gap-4 px-4 py-4">
               <span className={`goal-check${checked ? " is-checked" : ""}`} aria-hidden="true">
                 <svg viewBox="0 0 24 24">
