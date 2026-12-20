@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --base /poe-portfolio/ && node scripts/cache-bust.mjs",
+    "build": "vite build --base /poe-portfolio/",
     "preview": "vite preview"
   },
   "dependencies": {
