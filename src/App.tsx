@@ -7,7 +7,6 @@ import { MayCalendar } from "@/components/fx/MayCalendar";
 import { RailProject } from "@/components/fx/RailProject";
 import { ResumeSection } from "@/components/fx/ResumeSection";
 import { SiteNav } from "@/components/SiteNav";
-import { Button } from "@/components/base/buttons/button";
 
 export function App() {
   return (
@@ -21,11 +20,6 @@ export function App() {
           <div className="border-t border-white/10 py-20">
             <div className="mx-auto w-[min(1100px,calc(100%-2rem))]">
               <h2 className="text-4xl font-semibold tracking-tight">Projects</h2>
-              <div className="mt-6">
-                <Button href="#case" color="link-color" size="sm">
-                  See the tractor case study
-                </Button>
-              </div>
             </div>
             <ProjectDecks />
           </div>
