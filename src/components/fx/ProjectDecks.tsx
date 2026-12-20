@@ -1,4 +1,5 @@
 import { asset } from "@/lib/assets";
+import { ProjectScroll } from "@/components/fx/ProjectScroll";
 
 type Slide = { src: string; alt: string };
 
@@ -71,9 +72,9 @@ const PROJECTS: Project[] = [
 
 export function ProjectDecks() {
   return (
-    <div className="project-decks">
+    <ProjectScroll>
       {PROJECTS.map((project) => (
-        <article key={project.title} className="project-deck">
+        <article key={project.title} className="projects-card">
           <h3>{project.title}</h3>
           <p>{project.body}</p>
           <div className="project-slides">
@@ -89,6 +90,6 @@ export function ProjectDecks() {
           </div>
         </article>
       ))}
-    </div>
+    </ProjectScroll>
   );
 }

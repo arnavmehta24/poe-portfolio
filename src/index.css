@@ -54,9 +54,23 @@ body {
 }
 
 .projects-card {
-  flex: 0 0 min(1100px, calc(100vw - 2rem));
-  width: min(1100px, calc(100vw - 2rem));
-  padding-right: 1.5rem;
+  flex: 0 0 100vw;
+  width: 100vw;
+  box-sizing: border-box;
+  padding: 2rem 6vw 0;
+}
+
+.projects-card h3 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.projects-card p {
+  margin: 0.75rem 0 0;
+  max-width: 46rem;
+  color: #f4efe8;
+  font-size: 1.02rem;
+  line-height: 1.65;
 }
 
 .goal-check {
@@ -406,13 +420,16 @@ body {
 }
 
 .project-slides {
-  display: grid;
-  gap: 1.25rem;
+  display: flex;
+  gap: 1rem;
   margin-top: 1.25rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
 }
 
 .project-slides img {
-  width: 100%;
+  flex: 0 0 min(72vw, 820px);
+  width: min(72vw, 820px);
   height: auto;
   object-fit: contain;
   background: #0b0b0b;
