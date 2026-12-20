@@ -13,14 +13,14 @@ export function RailProject() {
         <figure>
           <img
             src={asset("images/rail-assembly.png")}
-            alt="CAD of the electromagnetic rail."
+            alt="Computer-aided design of the electromagnetic rail."
           />
           <figcaption className="image-caption">This is an image of the rail.</figcaption>
         </figure>
         <figure>
           <img
             src={asset("images/rail-geometry.png")}
-            alt="Top and isometric CAD views of the rail."
+            alt="Top and isometric computer-aided design views of the rail."
           />
           <figcaption className="image-caption">This is an image of the views.</figcaption>
         </figure>

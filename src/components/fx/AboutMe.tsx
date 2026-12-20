@@ -18,6 +18,10 @@ export function AboutMe() {
           I am a sophomore at Amador Valley High School. I am in Honors Principles of Engineering.
           I want to work in Formula 1 or AI when I grow up.
         </p>
+        <p>
+          My strength is building neural network architectures, including physics-informed neural
+          networks and liquid time-constant networks.
+        </p>
         <a className="about-case-link" href="#case">
           See the tractor case study
         </a>

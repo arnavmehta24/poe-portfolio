@@ -163,6 +163,67 @@ body {
   letter-spacing: 0.04em;
 }
 
+.project-reflection {
+  margin: 0.45rem 0 0;
+  color: #d8d2c8;
+  line-height: 1.5;
+}
+
+.skill-evidence {
+  margin-top: 1.5rem;
+}
+
+.skill-evidence h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.skill-evidence p {
+  margin: 0.7rem 0 0;
+  max-width: 42rem;
+  color: #f4efe8;
+  line-height: 1.6;
+}
+
+.skill-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.skill-evidence-grid figure {
+  margin: 0;
+}
+
+.skill-evidence-grid img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #f7f4ee;
+  border-radius: 0.7rem;
+}
+
+.loss-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.loss-grid figure {
+  margin: 0;
+}
+
+.loss-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: 0.7rem;
+}
+
 .case-figure {
   margin: 0;
 }
@@ -939,7 +1000,9 @@ body {
   .rail-gallery,
   .rail-facts,
   .about-me,
-  .project-cards {
+  .project-cards,
+  .skill-evidence-grid,
+  .loss-grid {
     grid-template-columns: 1fr;
   }
 
