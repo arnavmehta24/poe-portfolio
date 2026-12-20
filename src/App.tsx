@@ -56,6 +56,11 @@ export function App() {
           </div>
         </LazySection>
       </main>
+
+      <footer className="site-footer">
+        <p className="site-footer-kicker">How I built this</p>
+        <p>I built this site using AI. The AI wrote the code. I wrote the words and checked the facts.</p>
+      </footer>
     </div>
   );
 }
