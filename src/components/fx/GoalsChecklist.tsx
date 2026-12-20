@@ -3,19 +3,19 @@ import { asset } from "@/lib/assets";
 
 const GOALS = [
   {
-    text: "Fields. Mechanical engineering and AI researcher.",
+    text: "I want to work in mechanical engineering and as an AI researcher.",
     src: "images/goals-fields.jpg",
-    alt: "A mechanical drawing table beside a computer training a neural network.",
+    alt: "A drawing table next to a computer training a neural network.",
   },
   {
-    text: "Careers. AI researcher, Formula One engineer, and entrepreneur.",
+    text: "I want to be an AI researcher, a Formula One engineer, and an entrepreneur.",
     src: "images/goals-careers.jpg",
     alt: "An AI researcher, a Formula One engineer, and an entrepreneur at a workbench.",
   },
   {
-    text: "Paths. Mechanical engineering or AI.",
+    text: "My path is mechanical engineering or AI.",
     src: "images/goals-paths.jpg",
-    alt: "A forked path between a mechanical workshop and an AI research lab.",
+    alt: "A split path between a mechanical workshop and an AI research lab.",
   },
 ];
 

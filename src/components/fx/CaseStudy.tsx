@@ -73,16 +73,16 @@ export function CaseStudy() {
         <div ref={trackRef} className="case-scroll-track">
           <article className="case-slide">
             <div className="case-slide-copy">
-              <p className="case-kicker">Featured case study</p>
+              <p className="case-kicker">Case study</p>
               <h2>Rough terrain tractor</h2>
               <p>
-                Team F1 built a one-motor, rear-wheel-drive tractor for speed bumps, a rock garden, and a log.
-                I owned the gearbox.
+                Team F1 built a one-motor, rear-wheel-drive tractor. It had to cross speed bumps, a rock garden,
+                and a log. I owned the gearbox.
               </p>
             </div>
             <img
               src={asset("images/slides/tractor-01.png")}
-              alt="Team F1 rough terrain tractor on a classroom table, from the project slide deck."
+              alt="Team F1 tractor on a classroom table."
               loading="lazy"
               decoding="async"
             />
@@ -90,18 +90,18 @@ export function CaseStudy() {
 
           <article className="case-slide">
             <div className="case-slide-copy">
-              <p className="case-kicker">Challenge and my role</p>
-              <h3>Cross three zones, fast and straight</h3>
+              <p className="case-kicker">The challenge and my job</p>
+              <h3>Get through three zones, fast and straight</h3>
               <p>
-                The score is time times average deviation from the centerline. A run ends at the finish, after
-                5 s with no progress, on a tip-over, or when leaving the lane. Ishaan owned the chassis and
-                wheels. Krishna owned the brain, battery, bumper, and ultrasonic sensor. I built the one-stage
-                gearbox.
+                The score is time times average distance from the centerline. A run stops at the finish, after
+                5 seconds with no progress, if it tips over, or if it leaves the lane. Ishaan owned the chassis
+                and wheels. Krishna owned the brain, battery, bumper, and ultrasonic sensor. I built the
+                one-stage gearbox.
               </p>
             </div>
             <img
               src={asset("images/slides/tractor-02.png")}
-              alt="Slide listing the three rough-terrain zones and the scoring rule."
+              alt="The three rough-terrain zones and how the run is scored."
               loading="lazy"
               decoding="async"
             />
@@ -112,23 +112,23 @@ export function CaseStudy() {
               <p className="case-kicker">Gearbox</p>
               <h3>24 teeth driving 60 teeth</h3>
               <p>
-                The V5 motor uses an 18:1 cartridge. I added one stage: 24 teeth driving 60 teeth, a 2.5:1
-                reduction. The gears mesh directly, so the axle spins opposite the motor. Wheel speed drops
-                from 60 RPM at the motor to 24 RPM. Ideal wheel torque is about 3.7 N·m versus 1.47 N·m at
-                the motor. That torque assumes perfect gears, so the real value is lower. I secured the axles
-                with rubber shaft collars.
+                The V5 motor has an 18:1 cartridge. I added one stage: 24 teeth driving 60 teeth. That is a
+                2.5:1 reduction. The gears mesh directly, so the axle spins the other way from the motor.
+                Wheel speed drops from 60 RPM at the motor to 24 RPM. Ideal wheel torque is about 3.7 N·m.
+                Motor torque is 1.47 N·m. That 3.7 N·m assumes perfect gears, so the real torque is lower.
+                I held the axles with rubber shaft collars.
               </p>
             </div>
             <div className="case-compose">
               <img
                 src={asset("images/slides/tractor-03.png")}
-                alt="As-built gear train: V5 motor, 24-tooth driver, 60-tooth driven gear, 12 cm rear wheels."
+                alt="Gear train I built: V5 motor, 24-tooth driver, 60-tooth driven gear, 12 cm rear wheels."
                 loading="lazy"
                 decoding="async"
               />
               <img
                 src={asset("images/slides/tractor-05.png")}
-                alt="Initial design sketches for the tractor and gear ratio."
+                alt="First sketches of the tractor and the gear ratio."
                 loading="lazy"
                 decoding="async"
               />
@@ -141,20 +141,20 @@ export function CaseStudy() {
               <h3>Square steel frame, 33 by 29 by 12 cm</h3>
               <p>
                 The frame is perforated C-channel and angle. The tractor weighs 3.2 kg. Rear wheels are 12 cm.
-                The first wiring came loose, so the motor and sensor cables were zip-tied down. I would zip-tie
-                those cables before the first test.
+                The first wiring came loose. After that, the motor and sensor cables were zip-tied down. Next
+                time I would zip-tie those cables before the first test.
               </p>
             </div>
             <div className="case-compose case-compose-photos">
               <img
                 src={asset("images/slides/tractor-06.png")}
-                alt="Build slide showing the square steel frame and the brain, battery, and motor on the cross plate."
+                alt="Square steel frame with the brain, battery, and motor on the cross plate."
                 loading="lazy"
                 decoding="async"
               />
               <img
                 src={asset("images/slides/tractor-08.png")}
-                alt="Final tractor held up for a wheels-up check and sitting on the classroom floor."
+                alt="The finished tractor held up for a wheels-up check, then sitting on the classroom floor."
                 loading="lazy"
                 decoding="async"
               />
@@ -172,14 +172,14 @@ export function CaseStudy() {
                 <li>Speed: 15.2 cm/s measured, about 15.3 cm/s predicted</li>
               </ul>
               <p>
-                Ground speed stayed within 3% of the 2.5:1 prediction, so the wheels did not slip noticeably.
-                A flat lane is a light load for 3.2 kg. The competition table in the deck is blank, so I have
-                no race time to report.
+                Ground speed stayed within 3% of the 2.5:1 prediction, so the wheels did not slip much.
+                A flat lane barely loads a 3.2 kg tractor. The competition table in the deck is blank.
+                I have no race time to report.
               </p>
             </div>
             <img
               src={asset("images/slides/tractor-07.png")}
-              alt="Wheels-up versus ground test table and predicted versus actual ground speed chart."
+              alt="Wheels-up and ground test numbers, plus predicted versus actual ground speed."
               loading="lazy"
               decoding="async"
             />
@@ -190,9 +190,9 @@ export function CaseStudy() {
               <p className="case-kicker">Next time</p>
               <h3>A harder test, earlier</h3>
               <p>
-                Flat ground barely changed RPM, power, or torque, so it did not show how much torque the tractor needs.
-                Next time I would run a ramp or a sled. Ishaan would drive all four wheels. Krishna would
-                zip-tie the cables before the first test.
+                Flat ground barely changed RPM, power, or torque. It did not show how much torque the tractor
+                needs. Next time I would test on a ramp or a sled. Ishaan would drive all four wheels. Krishna
+                would zip-tie the cables before the first test.
               </p>
             </div>
             <img

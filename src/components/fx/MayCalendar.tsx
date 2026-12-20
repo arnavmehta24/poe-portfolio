@@ -131,7 +131,7 @@ export function MayCalendar() {
 
   return (
     <div ref={rootRef} className="may-stage">
-      <p className="may-calendar-label">By May I want the rail ready to test.</p>
+      <p className="may-calendar-label">By May, I want the rail ready to test.</p>
       <div ref={calendarRef} className="may-calendar" aria-hidden="true">
         <div className="may-calendar-rings">
           <span />

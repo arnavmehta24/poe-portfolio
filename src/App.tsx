@@ -22,7 +22,7 @@ export function App() {
             <h2 className="text-4xl font-semibold tracking-tight">Projects</h2>
             <div className="mt-6">
               <Button href="#case" color="link-color" size="sm">
-                Read the tractor case study
+                See the tractor case study
               </Button>
             </div>
             <ProjectDecks />
