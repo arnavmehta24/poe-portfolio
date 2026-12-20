@@ -1,75 +1,52 @@
 import { useEffect, useRef } from "react";
 import { asset } from "@/lib/assets";
 
-const PANELS = 6;
-
 export function CaseStudy() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    const track = trackRef.current;
-    if (!section || !track) return;
+    const node = scrollerRef.current;
+    if (!node) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
+    let locked = false;
+    let unlockTimer = 0;
 
-    const measure = () => {
-      if (reduceMotion.matches) {
-        section.style.height = "";
-        return;
-      }
-      section.style.height = `${window.innerHeight * PANELS}px`;
-    };
+    const maxScroll = () => Math.max(node.scrollWidth - node.clientWidth, 0);
 
-    const apply = () => {
-      frame = 0;
-      if (reduceMotion.matches) {
-        track.style.transform = "";
-        return;
-      }
-      const rect = section.getBoundingClientRect();
-      const travel = Math.max(section.offsetHeight - window.innerHeight, 1);
-      const progress = Math.min(Math.max(-rect.top / travel, 0), 1);
-      const index = Math.min(PANELS - 1, Math.round(progress * (PANELS - 1)));
-      track.style.transform = `translate3d(${-index * window.innerWidth}px, 0, 0)`;
-    };
+    const onWheel = (event: WheelEvent) => {
+      if (reduceMotion.matches) return;
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
 
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(apply);
-    };
+      const max = maxScroll();
+      const goingForward = event.deltaY > 0;
+      const atStart = node.scrollLeft <= 1;
+      const atEnd = node.scrollLeft >= max - 1;
+      if ((goingForward && atEnd) || (!goingForward && atStart) || max <= 0) return;
 
-    const onResize = () => {
-      measure();
-      onScroll();
-    };
-
-    measure();
-    apply();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
-    reduceMotion.addEventListener("change", onResize);
-    track.querySelectorAll("img").forEach((image) => {
-      image.addEventListener("load", onResize);
-    });
-
-    return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-      reduceMotion.removeEventListener("change", onResize);
-      track.querySelectorAll("img").forEach((image) => {
-        image.removeEventListener("load", onResize);
+      event.preventDefault();
+      if (locked) return;
+      locked = true;
+      node.scrollBy({
+        left: Math.sign(event.deltaY) * node.clientWidth,
+        behavior: "smooth",
       });
+      window.clearTimeout(unlockTimer);
+      unlockTimer = window.setTimeout(() => {
+        locked = false;
+      }, 480);
+    };
+
+    node.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      node.removeEventListener("wheel", onWheel);
+      window.clearTimeout(unlockTimer);
     };
   }, []);
 
   return (
-    <div ref={sectionRef} className="case-scroll" data-panels={PANELS}>
-      <div className="case-scroll-sticky">
-        <div ref={trackRef} className="case-scroll-track">
+    <div ref={scrollerRef} className="case-scroll" tabIndex={0}>
+      <div className="case-scroll-track">
           <article className="case-slide">
             <div className="case-slide-copy">
               <p className="case-kicker">Case study</p>
@@ -201,7 +178,6 @@ export function CaseStudy() {
               decoding="async"
             />
           </article>
-        </div>
       </div>
     </div>
   );

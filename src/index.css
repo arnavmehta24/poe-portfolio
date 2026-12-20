@@ -475,24 +475,26 @@ body {
 }
 
 .case-scroll {
-  position: relative;
-  height: 600vh;
+  height: calc(100vh - 48px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
   background: #050505;
+  scrollbar-width: none;
 }
 
-.case-scroll-sticky {
-  position: sticky;
-  top: 48px;
-  height: calc(100vh - 48px);
-  overflow: hidden;
+.case-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.case-scroll:focus {
+  outline: none;
 }
 
 .case-scroll-track {
   display: flex;
   height: 100%;
   width: max-content;
-  will-change: transform;
-  transition: transform 420ms ease;
 }
 
 .case-slide {
@@ -505,6 +507,8 @@ body {
   padding: 4vh 6vw;
   box-sizing: border-box;
   overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .case-slide-copy h2,
@@ -863,23 +867,19 @@ body {
 
   .case-scroll {
     height: auto;
-  }
-
-  .case-scroll-sticky {
-    position: static;
-    height: auto;
     overflow: visible;
+    scroll-snap-type: none;
   }
 
   .case-scroll-track {
     width: auto;
     flex-direction: column;
-    transform: none !important;
   }
 
   .case-slide {
     width: 100%;
     height: auto;
+    scroll-snap-align: none;
   }
 
   .resume-scroll-sheet {

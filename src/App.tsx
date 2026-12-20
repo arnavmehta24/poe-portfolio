@@ -25,7 +25,7 @@ export function App() {
           </div>
         </LazySection>
 
-        <LazySection id="case" className="border-t border-white/10" minHeight="280vh">
+        <LazySection id="case" className="border-t border-white/10" minHeight="100vh">
           <CaseStudy />
         </LazySection>
 
