@@ -18,10 +18,6 @@ export function AboutMe() {
           I am a sophomore at Amador Valley High School. I am in Honors Principles of Engineering.
           I want to work in Formula 1 or AI when I grow up.
         </p>
-        <p>
-          I like building a part, testing it, and checking the numbers. My featured case study is the
-          tractor gearbox.
-        </p>
         <a className="about-case-link" href="#case">
           See the tractor case study
         </a>
